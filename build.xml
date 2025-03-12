@@ -1,0 +1,43 @@
+<project name="Bataille Navale" default="compile" basedir=".">
+    <property name="sources.dir" value="src"/>
+    <property name="bin.dir" value="bin"/>
+    <property name="lib.dir" value="lib"/>
+    <property name="doc.dir" value="doc"/>
+    <property name="dist.dir" value="dist"/>
+
+    <property name="main-class"  value="Main"/>
+
+
+    <path id="classpath">
+        <fileset dir="${lib.dir}">
+            <include name="*.jar"/>
+        </fileset>
+        <pathelement location="${bin.dir}"/>
+    </path>
+
+    <target name="init">
+        <echo message="Initialisation de ${ant.project.name}"/>
+        <mkdir dir="${bin.dir}"/>
+        <mkdir dir="${lib.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <target name="clean" description="Nettoyage du projet">
+        <delete dir="${bin.dir}"/>
+        <delete dir="${bin.doc}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile" depends="init" description="Compilation des classes">
+        <javac srcdir="${sources.dir}" destdir="${bin.dir}" debug="on" optimize="off" deprecation="on" includeantruntime="false">
+            <classpath refid="classpath"/>
+        </javac>
+    </target>
+
+    <target name="run" description="execution" depends="compile">
+        <java classname="${main-class}" fork="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+
+</project>
