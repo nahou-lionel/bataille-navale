@@ -85,11 +85,12 @@ public class Mer {
      * Méthode permettant de vérifier si un tir peut être effectué à une position donnée,
      * et d'exécuter le tir si possible.
      * 
-     * @param l La ligne où effectuer le tir.
-     * @param c La colonne où effectuer le tir.
+     * @param p La ligne où effectuer le tir.
      * @return true si le tir a été effectué avec succès, false si la case a déjà été tirée.
      */
-    public boolean placertir(int l, int c) {
+    public boolean placertir(Position p) {
+        int l = p.getLigne();
+        int c = p.getColonne();
         if (grilleTir[l][c] != null) {
             return false; // Si la case a déjà été tirée, le tir échoue
         } else {
