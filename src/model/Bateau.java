@@ -11,12 +11,9 @@ public class Bateau {
     /** Longueur du bateau. */
     private int longueur;
     
-    /** Position de la ligne initiale du bateau. */
-    private int l0;
-    
-    /** Position de la colonne initiale du bateau. */
-    private int c0;
-    
+    /** Position  du bateau. */
+    private Position p;
+
     /** Nombre de fois que le bateau a été touché. */
     private int nbTouche;
     
@@ -27,14 +24,12 @@ public class Bateau {
      * Constructeur de la classe Bateau.
      * 
      * @param longueur La longueur du bateau.
-     * @param l0 La ligne de départ du bateau.
-     * @param c0 La colonne de départ du bateau.
+     * @param p  La position de départ du bateau.
      * @param orientation L'orientation du bateau ('v' pour vertical, 'h' pour horizontal).
      */
-    public Bateau(int longueur, int l0, int c0, char orientation) {
+    public Bateau(int longueur,Position p, char orientation) {
         this.longueur = longueur;
-        this.l0 = l0;
-        this.c0 = c0;
+        this.p = p ;
         this.orientation = orientation;
         this.nbTouche = 0;
     }
@@ -73,17 +68,8 @@ public class Bateau {
      * 
      * @return La ligne initiale du bateau.
      */
-    public int getL0() {
-        return this.l0;
-    }
-
-    /**
-     * Retourne la position de la colonne initiale du bateau.
-     * 
-     * @return La colonne initiale du bateau.
-     */
-    public int getC0() {
-        return this.c0;
+    public Position  getP() {
+        return this.p;
     }
 
     /**

@@ -50,8 +50,8 @@ public class Mer {
     public boolean placerBateau(Bateau b) {
         char orientation = b.getOrientation();
         int longueur = b.getLongueur();
-        int l0 = b.getL0();
-        int c0 = b.getC0();
+        int l0 = b.getP().getLigne();
+        int c0 = b.getP().getColonne();
 
         if (orientation == 'v') { // Placement vertical
             int tmp = l0;
