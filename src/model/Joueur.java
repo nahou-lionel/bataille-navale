@@ -1,0 +1,92 @@
+package model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * La classe Joueur représente un joueur dans le jeu de bataille navale.
+ * Elle possède un nom, une grille de jeu (Mer) et une flotte de bateaux.
+ */
+public abstract class Joueur {
+    // Nom du joueur
+    private String nom;
+    // La grille de jeu du joueur
+    private Mer mer;
+    // La flotte de bateaux du joueur
+    private List<Bateau> flotte;
+    
+    /**
+     * Constructeur de la classe Joueur.
+     *
+     * @param nom   Le nom du joueur.
+     * @param mer   La grille de jeu associée au joueur.
+     * @param flotte La liste initiale de bateaux (la flotte) du joueur.
+     */
+    public Joueur(String nom, Mer mer) {
+        this.nom = nom;
+        this.mer = mer;
+        this.flotte = new ArrayList<Bateau>();
+    }
+    
+ 
+    
+    /**
+     * Effectue un tir sur la grille adverse.
+     *
+     * @param merAdv La grille adverse (objet de type Mer).
+     * @param pos    La position du tir.
+     */
+    public void tirer(Mer merAdv, Position pos) {
+        // On suppose que la méthode markShot de Mer gère l'enregistrement du tir.
+        merAdv.placertir(pos);
+    }
+    
+    /**
+     * Retourne le nom du joueur.
+     *
+     * @return Le nom du joueur.
+     */
+    public String getNom() {
+        return nom;
+    }
+    
+    /**
+     * Retourne la grille (Mer) associée au joueur.
+     *
+     * @return L'objet Mer.
+     */
+    public Mer getMer() {
+        return mer;
+    }
+    
+    /**
+     * Retourne la flotte (liste de bateaux) du joueur.
+     *
+     * @return La liste des bateaux.
+     */
+    public List<Bateau> getFlotte() {
+        return flotte;
+    }
+
+
+     /**
+     * Permet de placer un bateau sur la grille du joueur.
+     *
+     * @param longueur    La longueur du bateau.
+     */
+
+
+    abstract public boolean placerBateau(int longueur);
+
+
+    /**
+     * Permet au joueur de choisir une position pour tirer.
+     * Dans cette implémentation, la position est choisie aléatoirement parmi
+     * les positions disponibles sur la grille.
+     *
+     * @return Un objet Position correspondant à la position choisie.
+     */
+    abstract public Position choisirPosTir();
+
+}
+
