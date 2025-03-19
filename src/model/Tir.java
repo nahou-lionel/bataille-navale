@@ -23,4 +23,13 @@ public class Tir {
     public boolean getATouche() {
         return this.aTouche;
     }
+
+
+    /**
+     * Modifie la situation courante du tir.
+     */
+
+    public void setAtouche(boolean b){
+        this.aTouche = b;
+    }
 }
