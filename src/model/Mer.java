@@ -1,5 +1,4 @@
 package model;
-import java.util.*;
 
 /**
  * Classe représentant la mer dans le jeu.
