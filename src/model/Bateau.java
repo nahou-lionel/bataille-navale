@@ -6,7 +6,7 @@ package model;
  */
 public class Bateau {
     /** Orientation du bateau ('v' pour vertical, 'h' pour horizontal). */
-    private char orientation;
+    private boolean estHorizontal;
     
     /** Longueur du bateau. */
     private int longueur;
@@ -25,12 +25,12 @@ public class Bateau {
      * 
      * @param longueur La longueur du bateau.
      * @param p  La position de départ du bateau.
-     * @param orientation L'orientation du bateau ('v' pour vertical, 'h' pour horizontal).
+     * @param estHorizontal L'orientation du bateau (true pour horizontal, false pour vertical).
      */
-    public Bateau(int longueur,Position p, char orientation) {
+    public Bateau(int longueur,Position p, boolean estHorizontal) {
         this.longueur = longueur;
         this.p = p ;
-        this.orientation = orientation;
+        this.estHorizontal = estHorizontal;
         this.nbTouche = 0;
     }
 
@@ -48,10 +48,10 @@ public class Bateau {
     /**
      * Retourne l'orientation du bateau.
      * 
-     * @return L'orientation du bateau ('v' pour vertical, 'h' pour horizontal).
+     * @return L'orientation du bateau.
      */
-    public char getOrientation() {
-        return this.orientation;
+    public boolean getOrientation() {
+        return this.estHorizontal;
     }
 
     /**

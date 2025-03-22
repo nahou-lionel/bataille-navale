@@ -1,10 +1,14 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.Objects;
+
 /**
  * Classe représentant la mer dans le jeu.
  * Elle contient les grilles de bateaux et de tirs, et gère le placement des bateaux ainsi que l'exécution des tirs.
  */
-public class Mer {
+public class Mer extends AbstractModeleEcoutable {
+
     /** Grille contenant les bateaux. Chaque case peut contenir un bateau ou être vide. */
     private Bateau[][] grilleBateau;
 
@@ -20,6 +24,7 @@ public class Mer {
     public Mer(int longueur) {
         this.grilleBateau = new Bateau[longueur][longueur];
         this.grilleTir = new Tir[longueur][longueur];
+        this.ecouteurs = new ArrayList<>();
     }
 
     /**
@@ -48,35 +53,35 @@ public class Mer {
      * @return true si le bateau a pu être placé, false sinon.
      */
     public boolean placerBateau(Bateau b) {
-        char orientation = b.getOrientation();
+        boolean estHorizontal = b.getOrientation();
         int longueur = b.getLongueur();
         int l0 = b.getP().getLigne();
         int c0 = b.getP().getColonne();
-        int dx,dy;
-        int tmpl0 = l0;
-        int tmpc0  = c0;
 
+        int deltaLigne = 0;
+        int deltaColonne = 0;
+        if(estHorizontal){
+            deltaColonne = 1;
+        } else {
+            deltaLigne = 1;
+        }
 
-        if(orientation=='v'){
-            dx = 1;
-            dy = 0;
-        }
-        else{
-            dx=0;
-            dy =1;
-        }
-        for(int i = 0; i < longueur; i++) {
-                if (grilleBateau[tmpl0][tmpc0] != null) {
-                    return false; // Si une case est déjà occupée, le placement échoue
-                }
-                tmpl0 += dx;
-                tmpc0 +=dy;
-        }
-        for (int j = 0; j < longueur; j++) {
-                grilleBateau[l0][c0] = b; // Placement du bateau
-                l0 +=dx;
-                c0 += dy;
+        for (int i = 0; i < longueur; i++) {
+            int l = l0 + i * deltaLigne;
+            int c = c0 + i * deltaColonne;
+
+            // Vérifier si la ligne et la colonne sont dans la grille
+            if (l < 0 || l >= grilleBateau.length || c < 0 || c >= grilleBateau[0].length) {
+                return false;
             }
+            if (grilleBateau[l][c] != null) {
+                return false; // Si une case est déjà occupée, le placement échoue
+            }else{
+                grilleBateau[l][c] = b; // Sinon, on place le bateau
+            }
+
+        }
+        notifier();
         return true;
     }
 
@@ -90,57 +95,89 @@ public class Mer {
     public boolean placertir(Position p) {
         int l = p.getLigne();
         int c = p.getColonne();
+
+        // Vérifier si la ligne et la colonne sont dans la grille
+        if (l < 0 || l >= grilleTir.length || c < 0 || c >= grilleTir[0].length) {
+            return false;
+        }
+
         if (grilleTir[l][c] != null) {
             return false; // Si la case a déjà été tirée, le tir échoue
         } else {
             Tir nouveauTir = new Tir(); // Création du tir
-            if(grilleBateau[l][c]!=null){
-                nouveauTir.setAtouche(true);
-                Bateau bateau = grilleBateau[l][c];
-                bateau.toucher();
+            if (grilleBateau[l][c] != null) {
+
+                nouveauTir.setAtouche(true); // Si un bateau est touché, le tir est réussi
+                grilleBateau[l][c].toucher();
             }
             grilleTir[l][c] = nouveauTir; // Enregistrement du tir dans la grille
+            notifier();
             return true;
         }
     }
 
-/**
-     * Méthode permettant d'afficher la mer lors de la situation actuelle
-     * @param montrerBateau permet de savoir si c'est la mer du joueur actuel ou celle de l'adversaire.
-     * @return l'affiichage de la mer sous forme de String 
-     */
-    public String afficherMer(boolean montrerBateau){
-            StringBuilder str = new StringBuilder();
-            str.append("  ");
-            int maxIndex= grilleBateau.length-1;
-            //Affichage des numéros de colonnes
-            for(int i =0;i<=maxIndex;i++){
-                str.append(i+" ");
-            }
-            str.append("\n");
-            for(int j =0;j<=maxIndex;j++){
-                str.append(j+" ");
-                for(int k = 0;k<=maxIndex;k++){
-                    if(grilleBateau[j][k]==null && grilleTir[j][k]==null){
-                        str.append(". ");
+    public void afficherMer(boolean montrerBateau) {
+        int nbLignes = grilleBateau.length;
+        int nbColonnes = grilleBateau[0].length;
+        
+        // En-tête avec les numéros de colonnes
+        String res = "   ";
+        for (int j = 0; j < nbColonnes; j++) {
+            res += j + " ";
+        }
+        res += "\n";
+        
+        // Contenu de la grille
+        for (int i = 0; i < nbLignes; i++) {
+            // Ajouter un espace supplémentaire pour les indices < 10 afin d'aligner
+            res += (i < 10 ? i + "  " : i + " ");
+            
+            for (int j = 0; j < nbColonnes; j++) {
+                if (grilleBateau[i][j] != null) { // si on a un bateau
+                    if (montrerBateau) {
+                        if (grilleTir[i][j] != null) { // si on a tiré
+                            res += (grilleTir[i][j].getATouche() ? "X " : "! ");
+                        } else {
+                            res += "B ";
+                        }
+                    } else {
+                        if (grilleTir[i][j] != null) { // si on a tiré
+                            res += (grilleTir[i][j].getATouche() ? "X " : "! ");
+                        } else {
+                            res += ". ";
+                        }
                     }
-                    if(grilleBateau[j][k]==null && grilleTir[j][k]!=null){
-                        str.append("! ");
-                    }
-                    if(montrerBateau ==false && grilleBateau[j][k]!=null && grilleTir[j][k]==null){
-                        str.append(". ");
-                    }
-                    if(montrerBateau ==true && grilleBateau[j][k]!=null && grilleTir[j][k]==null){
-                        str.append("B ");
-                    }
-                    if(grilleBateau[j][k]!=null && grilleTir[j][k]!=null){
-                        str.append("X ");
+                } else {
+                    if (grilleTir[i][j] != null) {
+                        res += "! ";
+                    } else {
+                        res += ". ";
                     }
                 }
-                str.append("\n");
             }
-            return str.toString();
+            res += "\n";
+        }
+        System.out.println(res);
+    }
+    
+    @Override
+    public void ajouterEcouteur(EcouteurModele e){
+        ecouteurs.add(e);
+    }
+    @Override
+    public void retirerEcouteur(EcouteurModele e){
+        ecouteurs.remove(e);
+    }
+    @Override
+    public void notifier(){
+        System.out.println("Notifie");
+        for (EcouteurModele e : ecouteurs){
+            e.modeleMisAJour(this);
+        }
+    }
 
-
+    @Override
+    public int hashCode() {
+        return Objects.hash(grilleBateau, grilleTir);
     }
 }
