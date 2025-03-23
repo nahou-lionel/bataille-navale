@@ -1,7 +1,7 @@
 package model;
 
 public class Partie {
-	private Joueur joueurCourrant;
+	private Joueur joueurCourant;
 	private Joueur joueur1;
 	private Joueur joueur2;
 	private int tailleGrille;
@@ -14,7 +14,7 @@ public class Partie {
 	 * @param longueurs
 	 */
 	public Partie(Joueur joueur1, Joueur joueur2, int tailleGrille, int[] longueurs) {
-		this.joueurCourrant = joueur1;
+		this.joueurCourant = joueur1;
 		this.joueur1 = joueur1;
 		this.joueur2 = joueur2;
 		this.tailleGrille = tailleGrille;
@@ -55,10 +55,10 @@ public class Partie {
 	public void afficherSituation() {
 		// Pour le joueur courant afficher sa mer avec l'emplacemnt des bateaux et les tirs qu'il a recu sur sa mer 
 		// et afficher la mer de l'adversaire avec les tirs qu'il a effectué
-		Mer merCourrant = this.joueurCourrant.getMer();
-		Mer merAdv = (this.joueurCourrant == this.joueur1) ? this.joueur2.getMer() : this.joueur1.getMer();
+		Mer merCourrant = this.joueurCourant.getMer();
+		Mer merAdv = (this.joueurCourant == this.joueur1) ? this.joueur2.getMer() : this.joueur1.getMer();
 
-		System.out.println("Mer de " + this.joueurCourrant.getNom());
+		System.out.println("Mer de " + this.joueurCourant.getNom());
 		merCourrant.afficherMer(true);
 		System.out.println("Mer de l'adversaire");
 		merAdv.afficherMer(false);
@@ -75,22 +75,24 @@ public class Partie {
 		merAdv.afficherMer(false);
 	}
 
-	public void executerTir(Position pos) {
+	public boolean executerTir(Position pos) {
 
-		Mer merAdv = (this.joueurCourrant == this.joueur1) ? this.joueur2.getMer() : this.joueur1.getMer();
-		this.joueurCourrant.tirer(merAdv, pos);
-
-		// On change de joueur courant
-		this.joueurCourrant = (this.joueurCourrant == this.joueur1) ? this.joueur2 : this.joueur1;
-		;
-
+		Mer merAdv = (this.joueurCourant == this.joueur1) ? this.joueur2.getMer() : this.joueur1.getMer();
+		
+		if (this.joueurCourant.tirer(merAdv, pos)) {
+			// On change de joueur courant
+			this.joueurCourant = (this.joueurCourant == this.joueur1) ? this.joueur2 : this.joueur1;
+			
+			return true;
+		}
+		return false;
 	}
 
 	/**
-	 * @return the joueurCourrant
+	 * @return the joueurCourant
 	 */
-	public Joueur getJoueurCourrant() {
-		return joueurCourrant;
+	public Joueur getjoueurCourant() {
+		return joueurCourant;
 	}
 
 	/**
