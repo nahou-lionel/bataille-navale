@@ -5,7 +5,7 @@ public class Partie {
 	private Joueur joueur1;
 	private Joueur joueur2;
 	private int tailleGrille;
-	private int[] longueurs;
+	private Integer[] longueurs;
 
 	/**
 	 * @param joueur1
@@ -13,7 +13,7 @@ public class Partie {
 	 * @param tailleGrille
 	 * @param longueurs
 	 */
-	public Partie(Joueur joueur1, Joueur joueur2, int tailleGrille, int[] longueurs) {
+	public Partie(Joueur joueur1, Joueur joueur2, int tailleGrille, Integer[] longueurs) {
 		this.joueurCourant = joueur1;
 		this.joueur1 = joueur1;
 		this.joueur2 = joueur2;
@@ -119,7 +119,7 @@ public class Partie {
 	/**
 	 * @return the longueurs
 	 */
-	public int[] getLongueurs() {
+	public Integer[] getLongueurs() {
 		return longueurs;
 	}
 

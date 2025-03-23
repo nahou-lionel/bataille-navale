@@ -11,14 +11,14 @@ public class Main {
     
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        int[] longueurs;
+        Integer[] longueurs;
 
         System.out.println("Entrez la taille de la grille : ");
         int tailleGrille = scanner.nextInt();
 
         System.out.println("Entrez le nombre de bateaux : ");
         int nbBateaux = scanner.nextInt();
-        longueurs = new int[nbBateaux];
+        longueurs = new Integer[nbBateaux];
         for (int i = 0; i < nbBateaux; i++) {
             System.out.println("Entrez la longueur du bateau " + (i + 1) + " : ");
             longueurs[i] = scanner.nextInt();
