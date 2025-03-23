@@ -25,7 +25,7 @@ public class Main {
         }
 
         //Tri des longueurs
-        Arrays.sort(longueurs);
+        Arrays.sort(longueurs,  Collections.reverseOrder());
 
 
         // Création du modèle
