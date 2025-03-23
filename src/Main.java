@@ -1,7 +1,11 @@
+//import java.awt.FlowLayout;
 import java.util.Arrays;
 import java.util.Scanner;
 
+//import javax.swing.JFrame;
+
 import model.*;
+//import vue.PanelMer;
 
 public class Main {
     
@@ -20,7 +24,12 @@ public class Main {
         longueurs = new int[nbBateaux];
         for (int i = 0; i < nbBateaux; i++) {
             System.out.println("Entrez la longueur du bateau " + (i + 1) + " : ");
-            longueurs[i] = scanner.nextInt();
+            int valeurSaisie =  scanner.nextInt();
+            while(valeurSaisie>=mer1.getGrilleBateau().length){
+                System.out.println("Entrez une valeur inférieur à la taille de la grille : ");
+                valeurSaisie = scanner.nextInt();
+            }
+            longueurs[i] =valeurSaisie;
         }
 
         //Tri des longueurs
@@ -35,9 +44,18 @@ public class Main {
         Partie partie = new Partie(joueur1, joueur2, tailleGrille, longueurs);
 
         Orchestrateur orchestrateur = new Orchestrateur(partie);
-
+         //Pour tester  le panelMer
+         /* 
+         JFrame frame = new JFrame();
+         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+         frame.setTitle("test");
+         frame.setSize(800, 600);
+         frame.setLayout(new FlowLayout(FlowLayout.LEFT,10,10));
+         PanelMer mer = new PanelMer(mer1,true);
+         frame.add(mer);
+         frame.setVisible(true);
+          */
         orchestrateur.jouer();
-
         scanner.close();
     }
 }
