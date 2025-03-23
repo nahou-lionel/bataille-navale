@@ -36,9 +36,8 @@ public abstract class Joueur {
      * @param merAdv La grille adverse (objet de type Mer).
      * @param pos    La position du tir.
      */
-    public void tirer(Mer merAdv, Position pos) {
-        // On suppose que la méthode markShot de Mer gère l'enregistrement du tir.
-        merAdv.placertir(pos);
+    public boolean tirer(Mer merAdv, Position pos) {
+        return merAdv.placertir(pos);
     }
     
     /**

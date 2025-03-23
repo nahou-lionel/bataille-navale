@@ -1,11 +1,11 @@
-//import java.awt.FlowLayout;
-import java.util.Arrays;
-import java.util.Scanner;
+import java.awt.*;
+import java.util.*;
 
-//import javax.swing.JFrame;
+import javax.swing.*;
 
 import model.*;
-//import vue.PanelMer;
+import vue.*;
+import controller.*;
 
 public class Main {
     
@@ -16,46 +16,54 @@ public class Main {
         System.out.println("Entrez la taille de la grille : ");
         int tailleGrille = scanner.nextInt();
 
-        Mer mer1 = new Mer(tailleGrille);
-        Mer mer2 = new Mer(tailleGrille);
-
         System.out.println("Entrez le nombre de bateaux : ");
         int nbBateaux = scanner.nextInt();
         longueurs = new int[nbBateaux];
         for (int i = 0; i < nbBateaux; i++) {
             System.out.println("Entrez la longueur du bateau " + (i + 1) + " : ");
-            int valeurSaisie =  scanner.nextInt();
-            while(valeurSaisie>=mer1.getGrilleBateau().length){
-                System.out.println("Entrez une valeur inférieur à la taille de la grille : ");
-                valeurSaisie = scanner.nextInt();
-            }
-            longueurs[i] =valeurSaisie;
+            longueurs[i] = scanner.nextInt();
         }
 
         //Tri des longueurs
         Arrays.sort(longueurs);
 
-    
 
-        Joueur joueur1 = new Humain("Joueur 1", mer1);
-        Joueur joueur2 = new Humain("Joueur 2", mer2);
+        // Création du modèle
+        Mer mer1 = new Mer(tailleGrille);
+        Mer mer2 = new Mer(tailleGrille);
 
-
+        // Création des joueurs et de la partie
+        Humain joueur1 = new Humain("Joueur 1", mer1);
+        joueur1.setGraphiqueActif(true);
+        Humain joueur2 = new Humain("Joueur 2", mer2);
+        joueur2.setGraphiqueActif(false);
         Partie partie = new Partie(joueur1, joueur2, tailleGrille, longueurs);
 
+        // Création des vues
+        PanelMer panelMer1 = new PanelMer(mer1);
+        PanelMer panelMer2 = new PanelMer(mer2, false);
+        
+        // Construction de l'interface
+        JFrame frame = new JFrame();
+        frame.setTitle("Bataille Navale");
+        frame.setSize(800, 600);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLocationRelativeTo(null);
+        frame.setLayout(new FlowLayout());
+        
+        // Ajout des composants graphiques
+        frame.add(panelMer1);
+        panelMer2.ajouterMouseListener(new MerMouseListener(panelMer2, joueur1));
+        frame.add(panelMer2);
+        
+        // Affichage de la frame
+        frame.setVisible(true);
+
+        // Lancement du jeu
         Orchestrateur orchestrateur = new Orchestrateur(partie);
-         //Pour tester  le panelMer
-         /* 
-         JFrame frame = new JFrame();
-         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-         frame.setTitle("test");
-         frame.setSize(800, 600);
-         frame.setLayout(new FlowLayout(FlowLayout.LEFT,10,10));
-         PanelMer mer = new PanelMer(mer1,true);
-         frame.add(mer);
-         frame.setVisible(true);
-          */
+
         orchestrateur.jouer();
+
         scanner.close();
     }
 }
