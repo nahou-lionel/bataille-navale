@@ -74,6 +74,11 @@ public class Mer extends AbstractModeleEcoutable {
             if (l < 0 || l >= grilleBateau.length || c < 0 || c >= grilleBateau[0].length) {
                 return false;
             }
+            // Vérifier si le bateau ne deborde pas de la grille
+            if(l0 + longueur * deltaLigne >= grilleBateau.length || c0 + longueur * deltaColonne >= grilleBateau[0].length){
+                return false;
+            }
+            
             if (grilleBateau[l][c] != null) {
                 return false; // Si une case est déjà occupée, le placement échoue
             }else{
