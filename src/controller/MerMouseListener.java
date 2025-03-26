@@ -36,11 +36,6 @@ public class MerMouseListener implements MouseListener {
      */
     @Override
     public void mouseClicked(MouseEvent e) {
-        // Vérifie si le joueur attend un clic
-        if (!joueur.estEnAttenteClic()) {
-            return;
-        }
-
         // Récupération des marges et de la taille des cellules
         int marge = panelMer.getMarge();
         int tailleCellule = panelMer.getTailleCellule();
@@ -55,8 +50,13 @@ public class MerMouseListener implements MouseListener {
         int col = (e.getX() - marge) / tailleCellule;
         int li = (e.getY() - marge) / tailleCellule;
 
-        // Enregistrement de la position choisie par le joueur
-        joueur.setPositionChoisie(new Position(li, col));
+        Position pos = new Position(li, col);
+
+        synchronized (joueur) {
+            joueur.setPositionChoisie(pos);
+            joueur.notify();
+        }
+
     }
 
     /**
