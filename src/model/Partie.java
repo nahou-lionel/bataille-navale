@@ -76,13 +76,27 @@ public class Partie {
 	}
 
 	public boolean executerTir(Position pos) {
-
+		if(pos == null){
+			return false;
+		}
 		Mer merAdv = (this.joueurCourant == this.joueur1) ? this.joueur2.getMer() : this.joueur1.getMer();
-		
-		if (this.joueurCourant.tirer(merAdv, pos)) {
-			// On change de joueur courant
+		Joueur joueurAdv = (this.joueurCourant == this.joueur1) ? this.joueur2 : this.joueur1;
+		Tir resultaTir = this.joueurCourant.tirer(merAdv, pos);
+
+		// On met à jour la grille de tirs effectués du joueur courant
+		this.joueurCourant.getTirsEffectues()[pos.getLigne()][pos.getColonne()] = resultaTir;
+
+		if (resultaTir != null) {			
+			//Mettre a jour les bateaux coulés
+			this.joueurCourant.getHistoriqueTirs().add(resultaTir);
+			for(Bateau b : joueurAdv.getFlotte()) {
+				if(b.getEstCoule()) {
+					this.joueurCourant.getLongueursAdvCoules().add(b.getLongueur());
+				}
+			}
+
 			this.joueurCourant = (this.joueurCourant == this.joueur1) ? this.joueur2 : this.joueur1;
-			
+
 			return true;
 		}
 		return false;

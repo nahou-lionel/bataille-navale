@@ -7,7 +7,7 @@ import controller.*;
 
 public class PanelMer extends JPanel implements EcouteurModele {
     private Mer mer ;
-    private int tailleCellule = 50; 
+    private int tailleCellule = 25; 
     private boolean afficheBateau = true;
     private int marge = 20; // Marge pour les indices de lignes et colonnes
     

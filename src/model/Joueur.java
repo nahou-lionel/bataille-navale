@@ -2,18 +2,22 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * La classe Joueur représente un joueur dans le jeu de bataille navale.
  * Elle possède un nom, une grille de jeu (Mer) et une flotte de bateaux.
  */
-public abstract class Joueur {
+public abstract class Joueur extends AbstractModeleEcoutable {
     // Nom du joueur
     private String nom;
     // La grille de jeu du joueur
     private Mer mer;
     // La flotte de bateaux du joueur
     private List<Bateau> flotte;
+    protected Tir[][] tirsEffectues;
+    protected List<Integer> longueursAdvCoules;
+    protected List<Tir> historiqueTirs = new ArrayList<>();
     
     /**
      * Constructeur de la classe Joueur.
@@ -26,9 +30,21 @@ public abstract class Joueur {
         this.nom = nom;
         this.mer = mer;
         this.flotte = new ArrayList<Bateau>();
+        this.tirsEffectues = new Tir[mer.getTaille()][mer.getTaille()];
+        this.longueursAdvCoules = new ArrayList<Integer>();
     }
     
- 
+    public Tir[][] getTirsEffectues() {
+        return tirsEffectues;
+    }
+
+    public List<Integer> getLongueursAdvCoules() {
+        return longueursAdvCoules;
+    }
+
+    public List<Tir> getHistoriqueTirs() {
+        return historiqueTirs;
+    }
     
     /**
      * Effectue un tir sur la grille adverse.
@@ -36,7 +52,7 @@ public abstract class Joueur {
      * @param merAdv La grille adverse (objet de type Mer).
      * @param pos    La position du tir.
      */
-    public boolean tirer(Mer merAdv, Position pos) {
+    public Tir tirer(Mer merAdv, Position pos) {
         return merAdv.placertir(pos);
     }
     
@@ -75,8 +91,15 @@ public abstract class Joueur {
      */
 
 
-    abstract public boolean placerBateau(int longueur);
-
+    // abstract public boolean placerBateau(int longueur,  Position pos, boolean estHorizontal);
+    public boolean placerBateau(int longueur, Position pos, boolean estHorizontal) {
+        Bateau b = new Bateau(longueur, pos, estHorizontal);
+        if(this.getMer().placerBateau(b)) {
+            this.getFlotte().add(b);
+            return true;
+        }
+        return false;
+    }
 
     /**
      * Permet au joueur de choisir une position pour tirer.
@@ -86,6 +109,21 @@ public abstract class Joueur {
      * @return Un objet Position correspondant à la position choisie.
      */
     abstract public Position choisirPosTir();
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nom, mer, flotte);
+    }   
+
+
+    @Override
+    public String toString() {
+        return "Joueur{" +
+                "nom='" + nom + '\'' +
+                ", mer=" + mer +
+                ", flotte=" + flotte +
+                '}';
+    }
 
 }
 

@@ -15,16 +15,23 @@ public class Mer extends AbstractModeleEcoutable {
     /** Grille contenant les tirs. Chaque case peut contenir un tir ou être vide. */
     private Tir[][] grilleTir;
 
+    private int taille;
+
     /**
      * Constructeur de la classe Mer.
      * Initialise les grilles de bateaux et de tirs avec la taille donnée.
      * 
-     * @param longueur La taille des grilles (longueur x longueur).
+     * @param taille La taille des grilles (taille x taille).
      */
-    public Mer(int longueur) {
-        this.grilleBateau = new Bateau[longueur][longueur];
-        this.grilleTir = new Tir[longueur][longueur];
+    public Mer(int taille) {
+        this.taille = taille;
+        this.grilleBateau = new Bateau[taille][taille];
+        this.grilleTir = new Tir[taille][taille];
         this.ecouteurs = new ArrayList<>();
+    }
+
+    public int getTaille() {
+        return taille;
     }
 
     /**
@@ -97,27 +104,31 @@ public class Mer extends AbstractModeleEcoutable {
      * @param p La ligne où effectuer le tir.
      * @return true si le tir a été effectué avec succès, false si la case a déjà été tirée.
      */
-    public boolean placertir(Position p) {
+    public Tir placertir(Position p) {
         int l = p.getLigne();
         int c = p.getColonne();
 
         // Vérifier si la ligne et la colonne sont dans la grille
         if (l < 0 || l >= grilleTir.length || c < 0 || c >= grilleTir[0].length) {
-            return false;
+            return null;
         }
 
         if (grilleTir[l][c] != null) {
-            return false; // Si la case a déjà été tirée, le tir échoue
+            return null; // Si la case a déjà été tirée, le tir échoue
         } else {
-            Tir nouveauTir = new Tir(); // Création du tir
+            Tir nouveauTir = new Tir(p); // Création du tir
             if (grilleBateau[l][c] != null) {
 
                 nouveauTir.setAtouche(true); // Si un bateau est touché, le tir est réussi
                 grilleBateau[l][c].toucher();
+                if (grilleBateau[l][c].getEstCoule()) {
+                    
+                    nouveauTir.setACoule(true); // Si le bateau est coulé, le tir est un succès
+                }   
             }
             grilleTir[l][c] = nouveauTir; // Enregistrement du tir dans la grille
             notifier();
-            return true;
+            return nouveauTir;
         }
     }
 
@@ -175,7 +186,6 @@ public class Mer extends AbstractModeleEcoutable {
     }
     @Override
     public void notifier(){
-        System.out.println("Notifie");
         for (EcouteurModele e : ecouteurs){
             e.modeleMisAJour(this);
         }

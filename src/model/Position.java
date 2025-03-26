@@ -37,5 +37,10 @@ public class Position {
     public int getColonne() {
         return colonne;
     }
+
+    @Override
+    public String toString() {
+        return "Position(" + ligne + ", " + colonne + ")";
+    }
 }
 
