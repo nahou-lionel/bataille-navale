@@ -20,60 +20,87 @@ public class Orchestrateur {
 		System.out.println(this.partie.gagnant());
 
 		//Placement des bateaux
-		for(int i = 0; i < this.partie.getLongueurs().length; i++) {
-			//Placement du bateau du joueur 1
-			System.out.println("*****Joueur 1 : Placement du bateau de longueur " + this.partie.getLongueurs()[i] + "*****");
-			this.partie.getJoueur1().getMer().afficherMer(true);
-			while(!this.partie.getJoueur1().placerBateau(this.partie.getLongueurs()[i])) {
-				System.out.println("Placement impossible, recommencez");
-			}
 
-			System.out.println("---- MER JOUEUR 1----");
-			this.partie.getJoueur1().getMer().afficherMer(true);
+		//Joueur 1
+		this.partie.getJoueur1().placerBateau(5, new Position(0, 9), false);
+		this.partie.getJoueur1().placerBateau(4, new Position(5, 3), true);
+		this.partie.getJoueur1().placerBateau(3, new Position(4, 1), true);
+		this.partie.getJoueur1().placerBateau(3, new Position(3, 6), true);
+		this.partie.getJoueur1().placerBateau(2, new Position(9, 5), true);
 
-			//Placement du bateau du joueur 2
-			System.out.println("*****Joueur 2 : Placement du bateau de longueur " + this.partie.getLongueurs()[i] +"*****");
-			this.partie.getJoueur1().getMer().afficherMer(false);
 
-			while(!this.partie.getJoueur2().placerBateau(this.partie.getLongueurs()[i])) {
-				System.out.println("Placement impossible, recommencez");
-			}
+		//Joueur 2
+		this.partie.getJoueur2().placerBateau(5, new Position(0, 9), false);
+		this.partie.getJoueur2().placerBateau(4, new Position(5, 3), true);
+		this.partie.getJoueur2().placerBateau(3, new Position(4, 1), true);
+		this.partie.getJoueur2().placerBateau(3, new Position(3, 6), true);
+		this.partie.getJoueur2().placerBateau(2, new Position(9, 5), true);
 
-			System.out.println("---- MER JOUEUR 2----");
-			this.partie.getJoueur2().getMer().afficherMer(true);
+		// for(int i = 0; i < this.partie.getLongueurs().length; i++) {
+		// 	//Placement du bateau du joueur 1
+		// 	System.out.println("*****Joueur 1 : Placement du bateau de longueur " + this.partie.getLongueurs()[i] + "*****");
+		// 	this.partie.getJoueur1().getMer().afficherMer(true);
+		// 	while(!this.partie.getJoueur1().placerBateau(this.partie.getLongueurs()[i])) {
+		// 		System.out.println("Placement impossible, recommencez");
+		// 	}
 
-		}
+		// 	System.out.println("---- MER JOUEUR 1----");
+		// 	this.partie.getJoueur1().getMer().afficherMer(true);
+
+		// 	//Placement du bateau du joueur 2
+		// 	System.out.println("*****Joueur 2 : Placement du bateau de longueur " + this.partie.getLongueurs()[i] +"*****");
+		// 	this.partie.getJoueur1().getMer().afficherMer(false);
+
+		// 	while(!this.partie.getJoueur2().placerBateau(this.partie.getLongueurs()[i])) {
+		// 		System.out.println("Placement impossible, recommencez");
+		// 	}
+
+		// 	System.out.println("---- MER JOUEUR 2----");
+		// 	this.partie.getJoueur2().getMer().afficherMer(true);
+
+		// }
 
 		System.out.println(" ----- Debut de la partie ----");
 
 		// Boucle de jeu
+		// int i = 0;
 		while(!this.partie.estFini()) {
 		
-			System.out.println("Tour du joueur " + this.partie.getjoueurCourant().getNom());
+			// System.out.println("Tour du joueur " + this.partie.getjoueurCourant().getNom());
 		
 			// Le joueur courant choisit la position du tir
 			
-			Position pos = this.partie.getjoueurCourant().choisirPosTir();
+			// Position pos = this.partie.getjoueurCourant().choisirPosTir();
 			
 			// Afficher la situation avant le tir
 			// System.out.println("Situation avant le tir :");
-			this.partie.afficherSituation();
+			// this.partie.afficherSituation();
 		
 			// Sauvegarder le joueur courant
-			Joueur joueurTirant = this.partie.getjoueurCourant();
+			// Joueur joueurTirant = this.partie.getjoueurCourant();
 			
 			// Exécuter le tir (change le joueur courant)
-			while ( pos == null || !this.partie.executerTir(pos)) { // Tant que le tir n'est pas valide
-				// System.out.println("Tir impossible, recommencez");
-				// Le joueur courant choisit la position du tir
-				pos = this.partie.getjoueurCourant().choisirPosTir();
-				
-			}
+
+			Position pos = null;
+			boolean tirValide; 
 			
-			// Afficher la situation après le tir avec le contexte du joueur qui a tiré
-			System.out.println("Résultat du tir de " + joueurTirant.getNom() + " :");
-			// Créer une méthode pour afficher la situation avec un joueur spécifique
-			this.partie.afficherSituationPourJoueur(joueurTirant);
+			do{
+				// if (i == 1) {
+				// 	if(joueurTirant instanceof JoueurAleatoire) {
+				// 		pos = this.partie.getjoueurCourant().choisirPosTir();
+				// 		tirValide = this.partie.executerTir(pos);
+				// 	}
+				// }
+				// i++;
+
+				// System.out.println("Iteration : " + i);
+				
+				pos = this.partie.getjoueurCourant().choisirPosTir();
+				tirValide = this.partie.executerTir(pos);
+
+
+			}while(!tirValide);
+
 		}
 		System.out.println("Le gagnant est " + this.partie.gagnant().getNom());
 	}
