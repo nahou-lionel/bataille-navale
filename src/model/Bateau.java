@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Objects;
+
 /**
  * Classe représentant un bateau dans le jeu.
  * Un bateau possède une orientation, une longueur, une position initiale, et un nombre de touches subies.
@@ -88,5 +90,11 @@ public class Bateau {
      */
     public boolean getEstCoule() {
         return this.estCoule;
+    }
+
+    @Override
+    public int hashCode(){
+
+        return Objects.hash(estHorizontal, longueur, p, nbTouche, estCoule);
     }
 }

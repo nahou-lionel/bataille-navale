@@ -29,6 +29,11 @@
     </target>
 
     <target name="compile" depends="init" description="Compilation des classes">
+        <copy todir="${bin.dir}">
+            <fileset dir="${sources.dir}">
+                <include name="assets/**" />
+            </fileset>
+        </copy>
         <javac srcdir="${sources.dir}" destdir="${bin.dir}" debug="on" optimize="off" deprecation="on" includeantruntime="false">
             <classpath refid="classpath"/>
         </javac>

@@ -14,7 +14,9 @@ public class Main {
         Integer[] longueurs;
 
         int tailleGrille = 10;
-        longueurs = new Integer[]{5, 4, 3, 3, 2};
+        //longueurs = new Integer[]{5, 4, 3, 3, 2};
+        longueurs = new Integer[]{2};
+
 
         // System.out.println("Entrez la taille de la grille : ");
         // int tailleGrille = scanner.nextInt();

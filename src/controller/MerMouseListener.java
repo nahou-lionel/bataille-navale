@@ -1,5 +1,6 @@
 package controller;
 
+import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import vue.*;
@@ -9,7 +10,7 @@ import model.*;
  * Classe MerMouseListener qui gère les événements de la souris sur le panel représentant la mer.
  * Cette classe permet de détecter les clics de l'utilisateur et d'enregistrer la position choisie.
  */
-public class MerMouseListener implements MouseListener {
+public class MerMouseListener extends MouseAdapter {
 
     /** Panel représentant la mer */
     PanelMer panelMer;
@@ -59,35 +60,4 @@ public class MerMouseListener implements MouseListener {
 
     }
 
-    /**
-     * Méthode appelée lorsque le bouton de la souris est enfoncé.
-     *
-     * @param e L'événement de souris détecté.
-     */
-    @Override
-    public void mousePressed(MouseEvent e) { }
-
-    /**
-     * Méthode appelée lorsque le bouton de la souris est relâché.
-     *
-     * @param e L'événement de souris détecté.
-     */
-    @Override
-    public void mouseReleased(MouseEvent e) { }
-
-    /**
-     * Méthode appelée lorsque la souris entre dans le composant.
-     *
-     * @param e L'événement de souris détecté.
-     */
-    @Override
-    public void mouseEntered(MouseEvent e) { }
-
-    /**
-     * Méthode appelée lorsque la souris quitte le composant.
-     *
-     * @param e L'événement de souris détecté.
-     */
-    @Override
-    public void mouseExited(MouseEvent e) { }
 }

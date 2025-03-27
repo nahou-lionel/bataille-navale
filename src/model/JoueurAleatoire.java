@@ -66,6 +66,7 @@ public class JoueurAleatoire extends Joueur  {
         notifier(); 
     }
 
+    //Proba pondere
     private void calculerGrilleProba(Position posPlus) {
         int taille = 10;
         grilleProba = new double[taille][taille];  // Réinitialisation
@@ -128,7 +129,7 @@ public class JoueurAleatoire extends Joueur  {
         return true;
     }
     
-    // Normalise la grille pour 
+    // Normalise la grille  
     private void normaliserGrille() {
 
         int somme = Arrays.stream(grilleComptage)

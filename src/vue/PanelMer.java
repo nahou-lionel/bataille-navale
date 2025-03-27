@@ -1,7 +1,14 @@
 package vue;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.geom.AffineTransform;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
+
 import model.*;
 import controller.*;
 
@@ -10,6 +17,7 @@ public class PanelMer extends JPanel implements EcouteurModele {
     private int tailleCellule = 25; 
     private boolean afficheBateau = true;
     private int marge = 20; // Marge pour les indices de lignes et colonnes
+    private HashMap<Bateau, Boolean> bateauxDessines;
     
     
     public PanelMer(Mer mer){
@@ -17,6 +25,7 @@ public class PanelMer extends JPanel implements EcouteurModele {
         this.mer.ajouterEcouteur(this);
         int dimension  = mer.getGrilleBateau().length*tailleCellule+35; // 35 pour la marge
         setPreferredSize(new Dimension(dimension, dimension));
+        bateauxDessines = new HashMap<>();
     }
 
     public PanelMer(Mer mer,boolean afficheBateau){
@@ -62,7 +71,7 @@ public class PanelMer extends JPanel implements EcouteurModele {
     }
 
     @Override
-    protected void paintComponent(Graphics g){
+    protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         g.setColor(Color.BLACK);
         int nbCase = mer.getGrilleBateau().length;
@@ -81,6 +90,7 @@ public class PanelMer extends JPanel implements EcouteurModele {
             y += tailleCellule;
         }
 
+
         // Dessiner la grille
         for(int i =0;i<nbCase;i++){
             int positionY = marge+(tailleCellule*i);
@@ -93,11 +103,28 @@ public class PanelMer extends JPanel implements EcouteurModele {
                 g.drawRect(positionX, positionY, tailleCellule, tailleCellule);
 
                 // Dessiner les bateaux si présents
+
+                //Si j'ai une ref de bateau je peux connaitre la longueur et l'orientation 
                 if (b != null) {
                     if (afficheBateau || ! afficheBateau && b.getEstCoule()) {
-                        g.setColor(Color.DARK_GRAY);
-                        g.fillRect(positionX, positionY, tailleCellule, tailleCellule);
-                        g.setColor(Color.BLACK);
+                        int departX = positionX;
+                        int departY = positionY;
+
+
+                        try {
+
+                            drawImage(g, b, departX, departY);
+                            
+
+                        } catch (IOException e) {
+                            // TODO Auto-generated catch block
+                            e.printStackTrace();
+                        }
+
+                        // System.out.println(b);
+                        // g.setColor(Color.DARK_GRAY);
+                        // g.fillRect(positionX, positionY, tailleCellule, tailleCellule);
+                        // g.setColor(Color.BLACK);
                     }
                 }
                 if (tir != null) {
@@ -113,6 +140,52 @@ public class PanelMer extends JPanel implements EcouteurModele {
                 }
             }
         
+        }
+        
+    }
+
+    private  BufferedImage rotate(BufferedImage inputImage, int angle)
+    {
+ 
+        double rotationAngle = Math.toRadians(angle);
+
+        int width = inputImage.getWidth();
+        int height = inputImage.getHeight();
+        int newWidth = (int) Math.abs(width * Math.cos(rotationAngle)) + (int) Math.abs(height * Math.sin(rotationAngle));
+        int newHeight = (int) Math.abs(height * Math.cos(rotationAngle)) + (int) Math.abs(width * Math.sin(rotationAngle));
+
+        BufferedImage outputImage = new BufferedImage(newWidth, newHeight, inputImage.getType());
+
+        AffineTransform transform = new AffineTransform();
+        transform.rotate(rotationAngle, newWidth / 2, newHeight / 2);
+
+        transform.translate((newWidth - width) / 2, (newHeight - height) / 2);
+
+        Graphics2D g2d = outputImage.createGraphics();
+        g2d.setTransform(transform);
+        g2d.drawImage(inputImage, 0, 0, null);
+        g2d.dispose();
+
+        return outputImage;
+    }
+
+
+    private void drawImage(Graphics g, Bateau b, int x, int y) throws IOException{
+
+        System.out.println("APPELL");
+
+        boolean estHorizontal = b.getOrientation();
+        int l = b.getLongueur();
+        BufferedImage inputImage = ImageIO.read(getClass().getResource("/assets/SeaWarfareSet/bat-2.png"));
+
+        int w = tailleCellule*l;
+        int h = tailleCellule;
+
+        if (estHorizontal) {
+            BufferedImage rotImage = rotate(inputImage, 90);
+            g.drawImage(rotImage, x, y, w, h,null);
+        }else{
+            g.drawImage(inputImage, x, y, h, w,null);
         }
         
     }
