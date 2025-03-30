@@ -3,8 +3,6 @@ import java.awt.*;
 import java.io.IOException;
 import com.formdev.flatlaf.themes.*;
 import controller.Commencez;
-
-import java .net.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
@@ -12,35 +10,15 @@ public class PanelApp extends JPanel {
     private ImageIcon imageShip;
     private ImageIcon fuseeIcon1;
     private ImageIcon fuseeIcon2;
-    // private int fuseeX = 175;
-    private int fuseeY;
-    // private int fuseeX2 = 1200;
-    private int fuseeY2 =0;
     private String cheminImage = "/assets/shipstyled.jpeg";   
-    private String cheminFusee = "/assets/space.gif";  
-    private String cheminFuseeR = "/assets/spaceRotate.gif";
     private JButton buttonCommencer;
     private Color color = new Color(10,44,63,255);
     public PanelApp(JFrame frame) throws IOException{
         FlatMacLightLaf.setup();
         setLayout(new BorderLayout());
-        //setBackground(Color.decode("#1F6D8F"));
         setBackground(color);
         setBorder(new EmptyBorder(10,30,30,20));
         imageShip = new ImageIcon(this.getClass().getResource(cheminImage));
-        URL url1= getClass().getResource(cheminFusee);
-        URL url2 =  getClass().getResource(cheminFuseeR);
-        if (url1 == null) {
-            throw new RuntimeException("Image non trouvée : /space.gif");
-        }
-        if (url2 == null) {
-            throw new RuntimeException("Image non trouvée : /spaceRotate.gif");
-        }
-       
-        fuseeIcon1 = new ImageIcon(url1);
-        fuseeIcon2 = new ImageIcon(url2);
-        this.fuseeY = 600; 
-        this.fuseeY2 = 0;
         JLabel label = new JLabel(imageShip);
         label.setAlignmentX(Component.CENTER_ALIGNMENT); 
         //Définition du style du boutton commencer
@@ -73,22 +51,6 @@ public class PanelApp extends JPanel {
         });
         buttonTimer.start();
 
-        // Timer fuseeTimer = new Timer(30, _ -> {
-        //     // Mouvement vers le haut et vers le bas
-        //     fuseeY -= 15;
-        //     fuseeY2 +=15;
-        //     if (fuseeY < -fuseeIcon1.getIconHeight()) {
-        //         fuseeY = getHeight();
-        //     }
-        //     if (fuseeY2 > getHeight()) {
-        //         fuseeY2 = -10; 
-        //     }
-        //     // System.out.println("fuseeY = ("+fuseeX+"," +fuseeY+")");
-        //     // System.out.println("fuseeY2 = ("+fuseeX2+"," +fuseeY2+")");
-        //     repaint();
-        // });
-        // fuseeTimer.start();
-
         JPanel centeredPanel = new JPanel(new GridBagLayout());
         centeredPanel.setOpaque(false);
         JPanel containPanel = new JPanel();
@@ -110,25 +72,6 @@ public class PanelApp extends JPanel {
             
     }
 
-    @Override
-    public void paint(Graphics g) {
-        super.paint(g);
-        // Graphics2D g2D = (Graphics2D) g;
-
-        // Dessiner la fusée
-        // if (fuseeIcon1 != null) {
-        //     fuseeIcon1.paintIcon(this, g2D, fuseeX, fuseeY);
-        // }
-        // if(fuseeIcon2 !=null){
-          
-        //     fuseeIcon2.paintIcon(this,g2D,fuseeX2,fuseeY2);
-        // }
-        // else{
-        //     System.out.println("FuseeIcon2 is null");
-        // }
-        super.paintChildren(g);
-    }
-
 
     //Vérifier l'apparition d'un JOptionPane et ainsi stopper l'animation du bouttonCommencer
     private static boolean isJOptionPaneVisible() {
@@ -143,16 +86,7 @@ public class PanelApp extends JPanel {
     @Override
     public void addNotify() {
         super.addNotify();
-            // Bas gauche
-            this.fuseeY =getHeight() - fuseeIcon1.getIconHeight();
-            //Haut droite 
-            this.fuseeY2 = getHeight()+fuseeIcon2.getIconHeight();
-        ;
     }
-    public int getFuseeY(){
-        return fuseeY;
+    
     }
-    public int getFuseeY2(){
-        return fuseeY2;
-    }
-}
+    

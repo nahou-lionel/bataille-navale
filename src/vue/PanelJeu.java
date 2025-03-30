@@ -4,6 +4,9 @@ import javax.swing.*;
 import controller.Aleatoire;
 import controller.Placer;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import model.Orchestrateur;
 public class PanelJeu extends JPanel {
     private Orchestrateur orchestrateur;
@@ -126,8 +129,11 @@ public class PanelJeu extends JPanel {
         demarrer.setMinimumSize(demarrer.getPreferredSize());
         demarrer.setMaximumSize(demarrer.getPreferredSize());
         demarrer.setAlignmentX(Component.CENTER_ALIGNMENT);
-        demarrer.addActionListener(_ -> {
-          demarrerPartie();
+        demarrer.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                demarrerPartie();
+            }
         });
         JButton aleatoire = new JButton("ALEATOIRE");
         aleatoire.setBackground(Color.ORANGE);
@@ -181,19 +187,20 @@ public class PanelJeu extends JPanel {
 
             //Utilisation d'un thread car l'application plante sinon
             //la méthode jouer de l'orchestateur plante l'interface si les deux restent sur le même thread
-            new Thread(() -> {
-                orchestrateur.jouer();
-                //Une fois l'orchestrateur a fini de tourner dans ce thread 
-                //On peut afficher le gagnant
-                labelPartie.setText("PARTIE TERMINEE!!!!!");
-                JOptionPane.showMessageDialog(
-                null,
-                "La partie est terminée ! Gagnant : " + orchestrateur.getPartie().gagnant().getNom(),
-                "Fin de partie",
-                JOptionPane.INFORMATION_MESSAGE
-                );
-               
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    orchestrateur.jouer();
+                    labelPartie.setText("PARTIE TERMINEE!!!!!");
+                    JOptionPane.showMessageDialog(
+                        null,
+                        "La partie est terminée ! Gagnant : " + orchestrateur.getPartie().gagnant().getNom(),
+                        "Fin de partie",
+                        JOptionPane.INFORMATION_MESSAGE
+                    );
+                }
             }).start();
+            
         }
        
         else{

@@ -27,7 +27,8 @@ public class PanelMer extends JPanel implements EcouteurModele {
         int dimension  = mer.getGrilleBateau().length*tailleCellule+35; // 35 pour la marge
         bateauxDessines = new HashMap<>();
         gifIcon = new ImageIcon(getClass().getResource("/assets/fire.gif"));
-        impactIcon = new ImageIcon(getClass().getResource("/assets/impact.png"));
+        // impactIcon = new ImageIcon(getClass().getResource("/assets/impact.png"));
+        impactIcon = new ImageIcon(getClass().getResource("/assets/eau.gif"));
         imagesBateaux = new HashMap<>();
         try {
             imagesBateaux.put(2, ImageIO.read(getClass().getResource("/assets/SeaWarfareSet/bat-2.png")));
@@ -35,7 +36,6 @@ public class PanelMer extends JPanel implements EcouteurModele {
             imagesBateaux.put(4, ImageIO.read(getClass().getResource("/assets/SeaWarfareSet/bat-4.png")));
             imagesBateaux.put(5, ImageIO.read(getClass().getResource("/assets/SeaWarfareSet/bat-5.png")));
         } catch (IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
         setPreferredSize(new Dimension(dimension, dimension));
