@@ -19,16 +19,27 @@ public class PanelMer extends JPanel implements EcouteurModele {
     private HashMap<Bateau, Boolean> bateauxDessines;
     private ImageIcon gifIcon;
     private ImageIcon impactIcon;
+    private HashMap<Integer, BufferedImage> imagesBateaux;
     
     public PanelMer(Mer mer){
         this.mer = mer ;
         this.mer.ajouterEcouteur(this);
         int dimension  = mer.getGrilleBateau().length*tailleCellule+35; // 35 pour la marge
-        setPreferredSize(new Dimension(dimension, dimension));
         bateauxDessines = new HashMap<>();
         gifIcon = new ImageIcon(getClass().getResource("/assets/fire.gif"));
-        impactIcon = new ImageIcon(getClass().getResource("/assets/eau.gif"));
-        // impactIcon = new ImageIcon(getClass().getResource("/assets/impact.png"));
+        impactIcon = new ImageIcon(getClass().getResource("/assets/impact.png"));
+        imagesBateaux = new HashMap<>();
+        try {
+            imagesBateaux.put(2, ImageIO.read(getClass().getResource("/assets/SeaWarfareSet/bat-2.png")));
+            imagesBateaux.put(3, ImageIO.read(getClass().getResource("/assets/SeaWarfareSet/bat-3.png")));
+            imagesBateaux.put(4, ImageIO.read(getClass().getResource("/assets/SeaWarfareSet/bat-4.png")));
+            imagesBateaux.put(5, ImageIO.read(getClass().getResource("/assets/SeaWarfareSet/bat-5.png")));
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        setPreferredSize(new Dimension(dimension, dimension));
+
     }
 
     public PanelMer(Mer mer,boolean afficheBateau){
@@ -108,22 +119,15 @@ public class PanelMer extends JPanel implements EcouteurModele {
 
                 // Dessiner les bateaux si présents
 
-                //Si j'ai une ref de bateau je peux connaitre la longueur et l'orientation 
                 if (b != null) {
                     if (afficheBateau || ! afficheBateau && b.getEstCoule()) {
                         int departX = positionX;
                         int departY = positionY;
 
                         if(bateauxDessines.get(b) == null){
-                            try {
-                                drawBateau(g, b, departX, departY);
-                            } catch (IOException e) {
-                                
-                            }
+                            drawBateau(g, b, departX, departY);
                             bateauxDessines.put(b, true);
                         }
-
-                        
 
                         // System.out.println(b);
                         // g.setColor(Color.DARK_GRAY);
@@ -138,7 +142,6 @@ public class PanelMer extends JPanel implements EcouteurModele {
                     }
                     if(tir.getATouche()){
                         g.drawImage(gifIcon.getImage(), positionX, positionY, tailleCellule, tailleCellule, this);
-                        // g.drawImage(gifIcon.getImage(), positionX, positionY, tailleCellule+6, tailleCellule-2, this);
                     }else{
                         g.drawImage(impactIcon.getImage(), positionX, positionY, tailleCellule, tailleCellule, this);
                     }
@@ -176,12 +179,11 @@ public class PanelMer extends JPanel implements EcouteurModele {
     }
 
 
-    private void drawBateau(Graphics g, Bateau b, int x, int y) throws IOException {
+    private void drawBateau(Graphics g, Bateau b, int x, int y)   {
 
         boolean estHorizontal = b.getOrientation();
         int l = b.getLongueur();
-        String path = "/assets/SeaWarfareSet/bat-"+l+".png";
-        BufferedImage inputImage = ImageIO.read(getClass().getResource(path));
+        BufferedImage inputImage = imagesBateaux.get(l);
 
         int w = tailleCellule*l;
         int h = tailleCellule;
