@@ -27,8 +27,8 @@ public class PanelMer extends JPanel implements EcouteurModele {
         setPreferredSize(new Dimension(dimension, dimension));
         bateauxDessines = new HashMap<>();
         gifIcon = new ImageIcon(getClass().getResource("/assets/fire.gif"));
-        impactIcon = new ImageIcon(getClass().getResource("/assets/impact.png"));
-
+        impactIcon = new ImageIcon(getClass().getResource("/assets/eau.gif"));
+        // impactIcon = new ImageIcon(getClass().getResource("/assets/impact.png"));
     }
 
     public PanelMer(Mer mer,boolean afficheBateau){
@@ -138,6 +138,7 @@ public class PanelMer extends JPanel implements EcouteurModele {
                     }
                     if(tir.getATouche()){
                         g.drawImage(gifIcon.getImage(), positionX, positionY, tailleCellule, tailleCellule, this);
+                        // g.drawImage(gifIcon.getImage(), positionX, positionY, tailleCellule+6, tailleCellule-2, this);
                     }else{
                         g.drawImage(impactIcon.getImage(), positionX, positionY, tailleCellule, tailleCellule, this);
                     }

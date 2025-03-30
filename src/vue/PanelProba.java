@@ -48,7 +48,7 @@ protected void paintComponent(Graphics g) {
             } else {
                 double valeurNormalisee = Math.abs(grilleProba[i][j]) / maxValeurAbsolue;
                 
-                // ✅ Fix : Clamper la valeur pour éviter les erreurs
+                //Fix : Clamper la valeur pour éviter les erreurs
                 int nuanceGris = Math.max(0, Math.min(255, (int) (255 * (1 - valeurNormalisee))));
 
                 g.setColor(new Color(nuanceGris, nuanceGris, nuanceGris));
