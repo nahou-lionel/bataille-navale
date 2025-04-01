@@ -2,129 +2,135 @@ package vue;
 import javax.swing.*;
 
 import controller.Aleatoire;
+import controller.NouvellePartie;
 import controller.Placer;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.geom.AffineTransform;
+import java.awt.image.BufferedImage;
 
 import model.Orchestrateur;
 public class PanelJeu extends JPanel {
     private Orchestrateur orchestrateur;
     private PanelMer panel1;
     private PanelMer panel2;
-    private PanelProba panelProba;
+    JLabel partieMoment;
     private JPanel panelControl;
     private JPanel panelPlaceBateau;
     private int nbPlace; //Savoir le nombre de bateaux déja placés sur la mer du Joueur
-    private Color color = new Color(10,44,63,255);
-    private int nbBateaux = 6;
+    private Color color = new Color(13, 30, 44);
+    private Color color2 = new Color(132,195,254,255);
+    private Color color3 = new Color(16,35,57);
+    private int nbBateaux = 4;
     private JFrame frame;
     public PanelJeu(Orchestrateur orchestrateur, PanelMer panel1,PanelMer panel2,PanelProba panelProba,JFrame frame){
         this.orchestrateur = orchestrateur;
         this.panel1 = panel1;
         this.panel2 = panel2;
-        this.panelProba = panelProba;
         this.frame = frame;
         nbPlace = 0;
         setBackground(color);
         setLayout(new BoxLayout(this,BoxLayout.Y_AXIS));
+        partieMoment = new JLabel ("PLACER VOS BATEAUX");
+        partieMoment.setForeground(Color.WHITE);
+        partieMoment.setFont(new Font("Arial", Font.BOLD, 28));
+        partieMoment.setAlignmentX(Component.CENTER_ALIGNMENT);
         panelControl = new JPanel();//Ce panel gardera les deux PanelMer et le PanelProba
         panelControl.setBackground(color);
-        panelControl.setLayout(new FlowLayout(FlowLayout.LEFT, 50, 10));
-        panelControl.add(panel1);
-        panelControl.add(panel2);
-        panelControl.add(panelProba);
+        panelControl.setLayout(new FlowLayout(FlowLayout.LEFT, 150, 10));
+        JPanel panelIntermediaire = new JPanel();
+        panelIntermediaire.setLayout(new BoxLayout(panelIntermediaire, BoxLayout.X_AXIS));
+        panelIntermediaire.setBackground(color);
+        panelIntermediaire.add(Box.createHorizontalStrut(100));
+        panelIntermediaire.add(panel1);
+        panelIntermediaire.add(Box.createHorizontalStrut(120));
+        panelIntermediaire.add(panel2);
+        panelControl.add(panelIntermediaire);
         panelPlaceBateau = new JPanel();
         panelPlaceBateau.setBackground(color);
         panelPlaceBateau.setLayout(new BoxLayout(panelPlaceBateau,BoxLayout.Y_AXIS));
+        panelPlaceBateau.setAlignmentX(Component.CENTER_ALIGNMENT);
+        this.add(Box.createVerticalStrut(20));
+        this.add(partieMoment);
+        this.add(Box.createVerticalStrut(20));
         this.add(panelControl);
         creerZoneConfigBateau();
-        this.add(Box.createVerticalStrut(10));
+        this.add(Box.createVerticalStrut(20));
         this.add(panelPlaceBateau);
         
     }
 
     //Méthode pour créer la zone qui permettra de placer les bâteaux
     private void creerZoneConfigBateau(){
-        for(int i = 1;i<nbBateaux-1;i++){
+        for(int i = 0;i<nbBateaux;i++){
             JPanel panel = new JPanel();
-            panel.setBackground(Color.WHITE);
-            panel.setForeground(Color.WHITE);
-            panel.setLayout(new FlowLayout(FlowLayout.LEFT, 20, 10));
-            panel.setPreferredSize(new Dimension(260,35));
-            panel.setMinimumSize(panel.getPreferredSize());
+            panel.setBackground(color3);
+            panel.setPreferredSize(new Dimension(900, 80));
             panel.setMaximumSize(panel.getPreferredSize());
+        panel.putClientProperty("FlatLaf.style", "arc: 20");
+            panel.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 15));
             panel.setAlignmentX(Component.CENTER_ALIGNMENT);
-           // panel.setBorder(BorderFactory.createEmptyBorder(10,0,10,0));
-           JLabel label1 = new JLabel("BATEAU "+(i));
-           label1.setFont(new Font("Arial", Font.BOLD, 12));
+        ImageIcon image = new ImageIcon(getClass().getResource("/assets/SeaWarfareSet/bat-" + (nbBateaux - i + 1) + ".png"));
+            BufferedImage bufferedImage = new BufferedImage(image.getIconWidth(), image.getIconHeight(), BufferedImage.TYPE_INT_ARGB);
+            Graphics2D g2d = bufferedImage.createGraphics();
+            g2d.drawImage(image.getImage(), 0, 0, null);
+            g2d.dispose();
+            BufferedImage rotated = rotate(bufferedImage, 90);
+            JLabel label1 = new JLabel(new ImageIcon(rotated));
             panel.add(label1);
-           JLabel label2 = new JLabel("TAILLE :"+(nbBateaux-i));
-           label2.setFont(new Font("Arial", Font.BOLD, 12));
+           JLabel label2 = new JLabel("TAILLE :"+(nbBateaux-i+1));
+           label2.setFont(new Font("Arial", Font.BOLD, 14));
+           label2.setForeground(Color.WHITE);
             panel.add(label2);
+            JLabel ligneL = new JLabel("LIGNE");
+            ligneL.setFont(new Font("Arial", Font.BOLD, 14));
+            ligneL.setForeground(Color.WHITE);
+            panel.add(ligneL);
+            JSpinner spinnerLigne = new JSpinner(new SpinnerNumberModel(0, 0, 9, 1));
+            spinnerLigne.setPreferredSize(new Dimension(50,25));
+            spinnerLigne.setMinimumSize(spinnerLigne.getPreferredSize());
+            spinnerLigne.setMaximumSize(spinnerLigne.getPreferredSize());
+            spinnerLigne.setBackground(color3);
+            spinnerLigne.setForeground(Color.WHITE);
+            panel.add(spinnerLigne);
+            JLabel colonneL = new JLabel("COLONNE");
+            colonneL.setFont(new Font("Arial", Font.BOLD, 14));
+            colonneL.setForeground(Color.WHITE);
+            panel.add(colonneL);
+            JSpinner spinnerColonne = new JSpinner(new SpinnerNumberModel(0, 0, 9, 1));
+            spinnerColonne.setPreferredSize(new Dimension(50,25));
+            spinnerColonne.setMinimumSize(spinnerColonne.getPreferredSize());
+            spinnerColonne.setMaximumSize(spinnerColonne.getPreferredSize());
+            // spinnerColonne.setBackground(Color.WHITE);
+            // spinnerColonne.setForeground(color);
+            spinnerColonne.setBackground(color3);
+            spinnerColonne.setForeground(Color.WHITE);
+            panel.add(spinnerColonne);
+            String[] orientations = {"H", "V"};
+          JComboBox<String> comboOrientation = new JComboBox<>(orientations);
+          comboOrientation.setPreferredSize(new Dimension(50,25));
+          comboOrientation.setMinimumSize(comboOrientation.getPreferredSize());
+          comboOrientation.setMaximumSize(comboOrientation.getPreferredSize());
+          comboOrientation.setBackground(color3);
+          comboOrientation.setForeground(Color.WHITE);
+          panel.add(comboOrientation);
             JButton button = new  JButton("PLACER");
-            // button.setBorder(BorderFactory.createLineBorder(Color.WHITE, 1, true));
             button.setFont(new Font("Arial", Font.BOLD, 12));
-            button.addActionListener(new Placer(orchestrateur, (nbBateaux-i),this));
-            button.setBackground(color);
+         button.addActionListener(new Placer(orchestrateur, (nbBateaux - i+1), this, spinnerLigne, spinnerColonne, comboOrientation));
+            button.setBackground(Color.ORANGE);
             button.setForeground(Color.WHITE);
             panel.add(button);
             panelPlaceBateau.add(panel);
-            panelPlaceBateau.add(Box.createVerticalStrut(20));
+            panelPlaceBateau.add(Box.createVerticalStrut(10));
             
         }
-        JPanel panel3 = new JPanel();
-        panel3.setBackground(Color.WHITE);
-        panel3.setForeground(Color.WHITE);
-        panel3.setLayout(new FlowLayout(FlowLayout.LEFT, 20, 10));
-        panel3.setPreferredSize(new Dimension(260,35));
-        panel3.setMinimumSize(panel3.getPreferredSize());
-        panel3.setMaximumSize(panel3.getPreferredSize());
-        panel3.setAlignmentX(Component.CENTER_ALIGNMENT);
-        JLabel label3 = new JLabel("BATEAU 5");
-        label3.setFont(new Font("Arial", Font.BOLD, 12));
-        panel3.add(label3);
-        JLabel label4 = new JLabel("TAILLE :3");
-        label4.setFont(new Font("Arial", Font.BOLD, 12));
-        panel3.add(label4);
-        JButton button1 = new  JButton("PLACER");
-        button1.addActionListener(new Placer(orchestrateur, (3),this));
-        button1.setBackground(color);
-        button1.setForeground(Color.WHITE);
-        button1.setFont(new Font("Arial", Font.BOLD, 12));
-        panel3.add(button1);
-        panelPlaceBateau.add(panel3);
-        panelPlaceBateau.add(Box.createVerticalStrut(20));
-
-        JPanel panel4 = new JPanel();
-        panel4.setBackground(Color.WHITE);
-        panel4.setForeground(Color.WHITE);
-        panel4.setLayout(new FlowLayout(FlowLayout.LEFT, 20, 10));
-        panel4.setPreferredSize(new Dimension(260,35));
-        panel4.setMinimumSize(panel4.getPreferredSize());
-        panel4.setMaximumSize(panel4.getPreferredSize());
-        panel4.setAlignmentX(Component.CENTER_ALIGNMENT);
-        JLabel label6 = new JLabel("BATEAU 6");
-        label6.setFont(new Font("Arial", Font.BOLD, 12));
-        panel4.add(label6);
-        JLabel label7 = new JLabel("TAILLE:2");
-        label7.setFont(new Font("Arial", Font.BOLD, 12));
-        panel4.add(label7);
-        JButton button2= new  JButton("PLACER");
-        button2.addActionListener(new Placer(orchestrateur, (2),this));
-        button2.setFont(new Font("Arial", Font.BOLD, 12));
-        button2.setBackground(color);
-        button2.setForeground(Color.WHITE);
-        panel4.add(button2);
-        panelPlaceBateau.add(panel4);
-        panelPlaceBateau.add(Box.createVerticalStrut(10));
-
         //Boutton pour lancer le jeu
         JButton demarrer = new JButton("DEMARRER");
         demarrer.setBackground(Color.ORANGE);
         demarrer.setForeground(Color.WHITE);
+        demarrer.setFocusPainted(getFocusTraversalKeysEnabled());
         demarrer.setFont(new Font("Arial", Font.BOLD, 12));
-        demarrer.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2, true));
         demarrer.setPreferredSize(new Dimension(150,35));
         demarrer.setMinimumSize(demarrer.getPreferredSize());
         demarrer.setMaximumSize(demarrer.getPreferredSize());
@@ -136,25 +142,34 @@ public class PanelJeu extends JPanel {
             }
         });
         JButton aleatoire = new JButton("ALEATOIRE");
-        aleatoire.setBackground(Color.ORANGE);
+        aleatoire.setBackground(color3);
         aleatoire.setForeground(Color.WHITE);
         aleatoire.setFont(new Font("Arial", Font.BOLD, 12));
-        aleatoire.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2, true));
         aleatoire.setPreferredSize(new Dimension(150,35));
         aleatoire.setMinimumSize(demarrer.getPreferredSize());
         aleatoire.setMaximumSize(demarrer.getPreferredSize());
         aleatoire.setAlignmentX(Component.CENTER_ALIGNMENT);
         aleatoire.addActionListener(new Aleatoire(orchestrateur, this));
-        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT,30,10));
+        JButton nouvellePartie = new JButton("RECOMMENCER");
+        nouvellePartie.setBackground(color3);
+        nouvellePartie.setForeground(Color.WHITE);
+        nouvellePartie.setFont(new Font("Arial", Font.BOLD, 12));
+        nouvellePartie.setPreferredSize(new Dimension(150,35));
+        nouvellePartie.setMinimumSize(demarrer.getPreferredSize());
+        nouvellePartie.setMaximumSize(demarrer.getPreferredSize());
+        nouvellePartie.setAlignmentX(Component.CENTER_ALIGNMENT);
+        nouvellePartie.addActionListener(new NouvellePartie(orchestrateur, frame));
+        JPanel buttons = new JPanel();
+        buttons.setLayout(new BoxLayout(buttons,BoxLayout.Y_AXIS));
         buttons.setAlignmentX(Component.CENTER_ALIGNMENT);
         buttons.setBackground(color);
-        buttons.setPreferredSize(new Dimension(400,50));
-        buttons.setMinimumSize(buttons.getPreferredSize());
-        buttons.setMaximumSize(buttons.getPreferredSize());
+        buttons.add(Box.createVerticalStrut(10));
         buttons.add(demarrer);
+        buttons.add(Box.createVerticalStrut(20));
         buttons.add(aleatoire);
-        panelPlaceBateau.add(Box.createVerticalStrut(10));
-        panelPlaceBateau.add(buttons);
+        buttons.add(Box.createVerticalStrut(20));
+        buttons.add(nouvellePartie);
+        panelControl.add(buttons);
 
     }
 
@@ -176,36 +191,39 @@ public class PanelJeu extends JPanel {
     public void  demarrerPartie(){
         if(verifierNbPlace()){
             System.out.println("Partie démarrée");
-            panelPlaceBateau.removeAll();
+            activerPlacementBateau(false);
+            panelPlaceBateau.setVisible(false);
+            JOptionPane.showMessageDialog(
+                null,
+                "Tirez sur la grille ennemie: " ,
+                "Partie commencée",
+                JOptionPane.INFORMATION_MESSAGE
+            );
+            partieMoment.setText("PARTIE EN COURS");
             panelPlaceBateau.repaint();
             panelPlaceBateau.revalidate();
-            JLabel labelPartie = new JLabel("PARTIE DEMARREE!!!!!!!!");
-            labelPartie.setFont(new Font("Arial", Font.BOLD, 50));
-            labelPartie.setAlignmentX(Component.CENTER_ALIGNMENT);
-            labelPartie.setForeground(Color.WHITE);
-            panelPlaceBateau.add(labelPartie);
 
-            //Utilisation d'un thread car l'application plante sinon
-            //la méthode jouer de l'orchestateur plante l'interface si les deux restent sur le même thread
+           
+            //la méthode jouer de l'orchestateur fait planter l'interface si les deux restent sur le même thread
+             //Utilisation d'un autre thread pour y palier
             new Thread(new Runnable() {
                 @Override
                 public void run() {
                     orchestrateur.jouer();
-                    labelPartie.setText("PARTIE TERMINEE!!!!!");
                     JOptionPane.showMessageDialog(
                         null,
                         "La partie est terminée ! Gagnant : " + orchestrateur.getPartie().gagnant().getNom(),
                         "Fin de partie",
                         JOptionPane.INFORMATION_MESSAGE
                     );
+                    partieMoment.setText("PARTIE TERMINEE");
                 }
             }).start();
             
         }
        
         else{
-            JOptionPane.showMessageDialog(
-                null,
+            JOptionPane.showMessageDialog(null,
                 "Finissez de placer vos bateaux",
                 "Impossible de démarrer",
                 JOptionPane.ERROR_MESSAGE
@@ -214,18 +232,45 @@ public class PanelJeu extends JPanel {
         }
     }
 
+    public void activerPlacementBateau(boolean active) {
+        for (Component comp : panelPlaceBateau.getComponents()) {
+            if (comp instanceof JPanel) {
+                JPanel panel = (JPanel) comp;
+                for (Component innerComp : panel.getComponents()) {
+                    if (innerComp instanceof JSpinner || innerComp instanceof JButton || innerComp instanceof JComboBox) {
+                        innerComp.setEnabled(active);
+                    }
+                }
+            }
+        }
+
+    }
+    
     public PanelMer getPanelMer1(){
         return panel1;
     }
     public PanelMer getPanelMer2(){
         return panel2;
     }
-
-    public PanelProba getPanelProba(){
-        return panelProba;
-    }
-
     public JFrame getFrame(){
         return frame;
     }
+
+    private BufferedImage rotate(BufferedImage inputImage, int angle) {
+        double rotationAngle = Math.toRadians(angle);
+        int width = inputImage.getWidth();
+        int height = inputImage.getHeight();
+        int newWidth = (int) Math.abs(width * Math.cos(rotationAngle)) + (int) Math.abs(height * Math.sin(rotationAngle));
+        int newHeight = (int) Math.abs(height * Math.cos(rotationAngle)) + (int) Math.abs(width * Math.sin(rotationAngle));
+        BufferedImage outputImage = new BufferedImage(newWidth, newHeight, inputImage.getType());
+        AffineTransform transform = new AffineTransform();
+        transform.rotate(rotationAngle, newWidth / 2.0, newHeight / 2.0);
+        transform.translate((newWidth - width) / 2.0, (newHeight - height) / 2.0);
+        Graphics2D g2d = outputImage.createGraphics();
+        g2d.setTransform(transform);
+        g2d.drawImage(inputImage, 0, 0, null);
+        g2d.dispose();
+        return outputImage;
+    }
+    
 }

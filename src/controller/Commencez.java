@@ -50,7 +50,7 @@ public class Commencez implements ActionListener {
                 return;
             }
         }
-        JOptionPane.showMessageDialog(null, "Joueur enregistré avec succès", "Succès", JOptionPane.INFORMATION_MESSAGE);
+       
         afficherZoneJeu(nomJoueur);
     }
 
@@ -63,8 +63,6 @@ public class Commencez implements ActionListener {
 
     // Méthode  pour lancer le jeu
     private void afficherZoneJeu(String nomJoueur) {
-        // JPanel panelApp = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
-        //Integer[] longueurs = {4, 3, 2};
        // Création du modèle
        int tailleGrille = 10;
        Integer[] longueurs;

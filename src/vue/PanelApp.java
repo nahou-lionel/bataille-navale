@@ -12,7 +12,7 @@ public class PanelApp extends JPanel {
     private ImageIcon fuseeIcon2;
     private String cheminImage = "/assets/shipstyled.jpeg";   
     private JButton buttonCommencer;
-    private Color color = new Color(10,44,63,255);
+    private Color color = new Color(13, 30, 44);
     public PanelApp(JFrame frame) throws IOException{
         FlatMacLightLaf.setup();
         setLayout(new BorderLayout());
@@ -23,10 +23,9 @@ public class PanelApp extends JPanel {
         label.setAlignmentX(Component.CENTER_ALIGNMENT); 
         //Définition du style du boutton commencer
         buttonCommencer = new JButton("COMMENCER LE JEU");  
-        buttonCommencer.setFont(new Font("Arial", Font.BOLD, 21));
+        buttonCommencer.setFont(new Font("Arial", Font.BOLD, 25));
         buttonCommencer.setForeground(Color.WHITE);
         buttonCommencer.setBackground(Color.ORANGE);
-        buttonCommencer.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2, true));
         buttonCommencer.setAlignmentX(Component.CENTER_ALIGNMENT); 
         buttonCommencer.setFocusPainted(false);
         buttonCommencer.addActionListener(new Commencez(frame));

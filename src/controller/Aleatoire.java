@@ -26,14 +26,15 @@ public class Aleatoire implements ActionListener{
                 JOptionPane.ERROR_MESSAGE
             );
         }
-        orchestrateur.getPartie().getJoueur1().placerBateau(5, new Position(0, 9), false);
-		orchestrateur.getPartie().getJoueur1().placerBateau(4, new Position(5, 3), true);
-		orchestrateur.getPartie().getJoueur1().placerBateau(3, new Position(4, 1), true);
-		orchestrateur.getPartie().getJoueur1().placerBateau(3, new Position(3, 6), true);
-		orchestrateur.getPartie().getJoueur1().placerBateau(2, new Position(0, 0), false);
-		orchestrateur.getPartie().getJoueur1().placerBateau(2, new Position(9, 5), true);
-        panelApp.ajouterNbPlace(6);
-        panelApp.demarrerPartie();
+        else{
+            orchestrateur.getPartie().getJoueur1().placerBateau(5, new Position(0, 9), false);
+            orchestrateur.getPartie().getJoueur1().placerBateau(4, new Position(5, 3), true);
+            orchestrateur.getPartie().getJoueur1().placerBateau(3, new Position(4, 1), true);
+            orchestrateur.getPartie().getJoueur1().placerBateau(2, new Position(0, 0), false);
+            panelApp.ajouterNbPlace(4);
+            // panelApp.demarrerPartie();
+        }
+       
     }
 
     public PanelJeu getPanelApp(){

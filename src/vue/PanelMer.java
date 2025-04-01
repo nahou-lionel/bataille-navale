@@ -20,15 +20,16 @@ public class PanelMer extends JPanel implements EcouteurModele {
     private ImageIcon gifIcon;
     private ImageIcon impactIcon;
     private HashMap<Integer, BufferedImage> imagesBateaux;
-    
+    private Color color = new Color(13, 30, 44);
+    private Color color2 = new Color(132,195,254,255);
+    private Color color3 = new Color(16,35,57);
     public PanelMer(Mer mer){
         this.mer = mer ;
         this.mer.ajouterEcouteur(this);
         int dimension  = mer.getGrilleBateau().length*tailleCellule+35; // 35 pour la marge
         bateauxDessines = new HashMap<>();
         gifIcon = new ImageIcon(getClass().getResource("/assets/fire.gif"));
-        // impactIcon = new ImageIcon(getClass().getResource("/assets/impact.png"));
-        impactIcon = new ImageIcon(getClass().getResource("/assets/eau.gif"));
+        impactIcon = new ImageIcon(getClass().getResource("/assets/impact.png"));
         imagesBateaux = new HashMap<>();
         try {
             imagesBateaux.put(2, ImageIO.read(getClass().getResource("/assets/SeaWarfareSet/bat-2.png")));
@@ -39,6 +40,7 @@ public class PanelMer extends JPanel implements EcouteurModele {
             e.printStackTrace();
         }
         setPreferredSize(new Dimension(dimension, dimension));
+        setBackground(color);
 
     }
 
@@ -83,77 +85,68 @@ public class PanelMer extends JPanel implements EcouteurModele {
     public void retirerMouseListener(MerMouseListener listener){
         removeMouseListener(listener);
     }
-
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         bateauxDessines.clear();
-        g.setColor(Color.BLACK);
         int nbCase = mer.getGrilleBateau().length;
-        int x = marge+(tailleCellule/2);
-
-        // Dessiner les indices de colonnes (en haut)
-        for(int col = 0;col<nbCase;col++){
-            g.drawString(""+col,x,marge/2);
-            x +=tailleCellule;
+        g.setColor(color2);
+    
+        int x = marge + (tailleCellule / 2);
+        for (int col = 0; col < nbCase; col++) {
+            g.drawString("" + col, x, marge / 2);
+            x += tailleCellule;
         }
-
-        // Dessiner les indices de lignes (à gauche)
-        int y = marge+(tailleCellule/2);
-        for(int l = 0;l<nbCase;l++){
-            g.drawString(""+l,marge/2,y);
+    
+        int y = marge + (tailleCellule / 2);
+        for (int l = 0; l < nbCase; l++) {
+            g.drawString("" + l, marge / 2, y);
             y += tailleCellule;
         }
-
-
-        // Dessiner la grille
-        for(int i =0;i<nbCase;i++){
-            int positionY = marge+(tailleCellule*i);
-            for(int j = 0;j<nbCase;j++){
-                Bateau b = mer.getGrilleBateau()[i][j];
+    
+        for (int i = 0; i < nbCase; i++) {
+            int positionY = marge + (tailleCellule * i);
+            for (int j = 0; j < nbCase; j++) {
+                int positionX = marge + (tailleCellule * j);
+    
+                g.setColor(color3);
+                g.fillRect(positionX,positionY, tailleCellule, tailleCellule);
+                g.setColor(new Color(36, 65, 91));
+                g.drawRect(positionX,positionY, tailleCellule, tailleCellule);
+    
                 Tir tir = mer.getGrilleTir()[i][j];
-
-                int positionX = marge+(tailleCellule*j);
-                
-                g.drawRect(positionX, positionY, tailleCellule, tailleCellule);
-
-                // Dessiner les bateaux si présents
-
-                if (b != null) {
-                    if (afficheBateau || ! afficheBateau && b.getEstCoule()) {
-                        int departX = positionX;
-                        int departY = positionY;
-
-                        if(bateauxDessines.get(b) == null){
-                            drawBateau(g, b, departX, departY);
-                            bateauxDessines.put(b, true);
-                        }
-
-                        // System.out.println(b);
-                        // g.setColor(Color.DARK_GRAY);
-                        // g.fillRect(positionX, positionY, tailleCellule, tailleCellule);
-                        // g.setColor(Color.BLACK);
-                    }
-                }
-                if (tir != null) {
-                    if (mer.getGrilleTir()[i][j].getATouche()) {
-                    } else {
-                        g.setColor(Color.GREEN);
-                    }
-                    if(tir.getATouche()){
-                        g.drawImage(gifIcon.getImage(), positionX, positionY, tailleCellule, tailleCellule, this);
-                    }else{
-                        g.drawImage(impactIcon.getImage(), positionX, positionY, tailleCellule, tailleCellule, this);
-                    }
-                    g.setColor(Color.BLACK);
-                    
+                if (tir != null && !tir.getATouche()) {
+                    g.drawImage(impactIcon.getImage(), positionX,positionY, tailleCellule, tailleCellule, this);
                 }
             }
-        
         }
-        
+    
+        for (int i = 0; i < nbCase; i++) {
+            for (int j = 0; j < nbCase; j++) {
+                Bateau b = mer.getGrilleBateau()[i][j];
+                if (b != null && (afficheBateau || b.getEstCoule())) {
+                    if (!bateauxDessines.containsKey(b)) {
+                        int posX = marge + (tailleCellule * j);
+                        int posY = marge + (tailleCellule * i);
+                        drawBateau(g, b, posX, posY);
+                        bateauxDessines.put(b, true);
+                    }
+                }
+            }
+        }
+    
+        for (int i = 0; i < nbCase; i++) {
+            for (int j = 0; j < nbCase; j++) {
+                Tir tir = mer.getGrilleTir()[i][j];
+                if (tir != null && tir.getATouche()) {
+                    int posX = marge + (tailleCellule * j);
+                    int posY = marge + (tailleCellule * i);
+                    g.drawImage(gifIcon.getImage(), posX, posY, tailleCellule, tailleCellule, this);
+                }
+            }
+        }
     }
-
+    
     private  BufferedImage rotate(BufferedImage inputImage, int angle)
     {
         double rotationAngle = Math.toRadians(angle);

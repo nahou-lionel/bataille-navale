@@ -34,9 +34,9 @@ public class Orchestrateur {
 		this.partie.getJoueur2().placerBateau(5, new Position(0, 9), false);
 		this.partie.getJoueur2().placerBateau(4, new Position(5, 3), true);
 		this.partie.getJoueur2().placerBateau(3, new Position(4, 1), true);
-		this.partie.getJoueur2().placerBateau(3, new Position(3, 6), true);
-		this.partie.getJoueur2().placerBateau(2, new Position(9, 5), true);
+		// this.partie.getJoueur2().placerBateau(3, new Position(3, 6), true);
 		this.partie.getJoueur2().placerBateau(2, new Position(0, 0), true);
+		// this.partie.getJoueur2().placerBateau(2, new Position(0, 0), true);
 
 
 		// for(int i = 0; i < this.partie.getLongueurs().length; i++) {
