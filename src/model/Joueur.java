@@ -45,6 +45,16 @@ public abstract class Joueur extends AbstractModeleEcoutable {
     public List<Tir> getHistoriqueTirs() {
         return historiqueTirs;
     }
+
+    /**
+     * Retire un bateau de la flotte et de la mer.
+    *
+    * @param bateau Le bateau à retirer
+    */
+    public void retirerBateau(Bateau bateau) {
+        flotte.remove(bateau);
+        mer.retirerBateau(bateau);
+    }
     
     /**
      * Effectue un tir sur la grille adverse.
@@ -84,7 +94,7 @@ public abstract class Joueur extends AbstractModeleEcoutable {
     }
 
 
-     /**
+    /**
      * Permet de placer un bateau sur la grille du joueur.
      *
      * @param longueur    La longueur du bateau.

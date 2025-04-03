@@ -40,8 +40,7 @@ public class Placer implements ActionListener {
             boolean existe = false;
             for (Bateau b : bateaux) {
                 if (b.getLongueur() == taille) {
-                    orchestrateur.getPartie().getJoueur1().getFlotte().remove(b);
-                    orchestrateur.getPartie().getJoueur1().getMer().retirerBateau(b);
+                    orchestrateur.getPartie().getJoueur1().retirerBateau(b);
                     existe = true;
                     break;
                 }

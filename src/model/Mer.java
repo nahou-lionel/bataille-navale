@@ -84,35 +84,33 @@ public class Mer extends AbstractModeleEcoutable {
         int longueur = b.getLongueur();
         int l0 = b.getP().getLigne();
         int c0 = b.getP().getColonne();
-
-        int deltaLigne = 0;
-        int deltaColonne = 0;
-        if(estHorizontal){
-            deltaColonne = 1;
-        } else {
-            deltaLigne = 1;
-        }
-
+    
+        int deltaLigne = estHorizontal ? 0 : 1;
+        int deltaColonne = estHorizontal ? 1 : 0;
+    
+        //Vérifier si le bateau peut être placé (toutes les cases doivent être libres)
         for (int i = 0; i < longueur; i++) {
             int l = l0 + i * deltaLigne;
             int c = c0 + i * deltaColonne;
-
-            // Vérifier si la ligne et la colonne sont dans la grille
+    
+            // Vérifier si la position est dans la grille
             if (l < 0 || l >= grilleBateau.length || c < 0 || c >= grilleBateau[0].length) {
                 return false;
             }
-            // Vérifier si le bateau ne deborde pas de la grille
-            if(l0 + longueur * deltaLigne >= grilleBateau.length || c0 + longueur * deltaColonne >= grilleBateau[0].length){
+            
+            // Vérifier si la case est déjà occupée
+            if (grilleBateau[l][c] != null) {
                 return false;
             }
-            
-            if (grilleBateau[l][c] != null) {
-                return false; // Si une case est déjà occupée, le placement échoue
-            }else{
-                grilleBateau[l][c] = b; // Sinon, on place le bateau
-            }
-
         }
+        
+        // on a vérifié que toutes les cases sont disponibles, placer le bateau
+        for (int i = 0; i < longueur; i++) {
+            int l = l0 + i * deltaLigne;
+            int c = c0 + i * deltaColonne;
+            grilleBateau[l][c] = b; // Placer le bateau
+        }
+        
         notifier();
         return true;
     }

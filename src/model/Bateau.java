@@ -97,4 +97,10 @@ public class Bateau {
 
         return Objects.hash(estHorizontal, longueur, p, nbTouche, estCoule);
     }
+
+    @Override
+    public String toString() {
+        return "Bateau [estHorizontal=" + estHorizontal + ", longueur=" + longueur + ", p=" + p + ", nbTouche=" + nbTouche
+                + ", estCoule=" + estCoule + "]";
+    }
 }

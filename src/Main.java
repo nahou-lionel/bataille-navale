@@ -9,9 +9,9 @@ public class Main {
         FlatMacLightLaf.setup();
         JFrame frame = new JFrame();
         frame.setTitle("Bataille Navale");
-        frame.setSize(1200, 800);
+        frame.setSize(1500, 800);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setPreferredSize(new Dimension(1280,820));
+        // frame.setPreferredSize(new Dimension(1280,820));
         frame.setMinimumSize(frame.getPreferredSize());
         frame.setMaximumSize(frame.getPreferredSize());
         frame.setLocationRelativeTo(null);
