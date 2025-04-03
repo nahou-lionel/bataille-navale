@@ -20,48 +20,9 @@ public class Orchestrateur {
 		System.out.println(this.partie.gagnant());
 
 		//Placement des bateaux
-
-		//Joueur 1
-		// this.partie.getJoueur1().placerBateau(5, new Position(0, 9), false);
-		// this.partie.getJoueur1().placerBateau(4, new Position(5, 3), true);
-		// this.partie.getJoueur1().placerBateau(3, new Position(4, 1), true);
-		// this.partie.getJoueur1().placerBateau(3, new Position(3, 6), true);
-		// this.partie.getJoueur1().placerBateau(2, new Position(0, 9), false);
-		// this.partie.getJoueur1().placerBateau(2, new Position(9, 5), true);
-
-
 		//Joueur 2
-		this.partie.getJoueur2().placerBateau(5, new Position(0, 9), false);
-		this.partie.getJoueur2().placerBateau(4, new Position(5, 3), true);
-		this.partie.getJoueur2().placerBateau(3, new Position(4, 1), true);
-		// this.partie.getJoueur2().placerBateau(3, new Position(3, 6), true);
-		this.partie.getJoueur2().placerBateau(2, new Position(0, 0), true);
-		// this.partie.getJoueur2().placerBateau(2, new Position(0, 0), true);
+		this.partie.getJoueur2().placerBateauxAleatoirement(this.partie.getLongueurs());
 
-
-		// for(int i = 0; i < this.partie.getLongueurs().length; i++) {
-		// 	//Placement du bateau du joueur 1
-		// 	System.out.println("*****Joueur 1 : Placement du bateau de longueur " + this.partie.getLongueurs()[i] + "*****");
-		// 	this.partie.getJoueur1().getMer().afficherMer(true);
-		// 	while(!this.partie.getJoueur1().placerBateau(this.partie.getLongueurs()[i])) {
-		// 		System.out.println("Placement impossible, recommencez");
-		// 	}
-
-		// 	System.out.println("---- MER JOUEUR 1----");
-		// 	this.partie.getJoueur1().getMer().afficherMer(true);
-
-		// 	//Placement du bateau du joueur 2
-		// 	System.out.println("*****Joueur 2 : Placement du bateau de longueur " + this.partie.getLongueurs()[i] +"*****");
-		// 	this.partie.getJoueur1().getMer().afficherMer(false);
-
-		// 	while(!this.partie.getJoueur2().placerBateau(this.partie.getLongueurs()[i])) {
-		// 		System.out.println("Placement impossible, recommencez");
-		// 	}
-
-		// 	System.out.println("---- MER JOUEUR 2----");
-		// 	this.partie.getJoueur2().getMer().afficherMer(true);
-
-		// }
 
 		System.out.println(" ----- Debut de la partie ----");
 

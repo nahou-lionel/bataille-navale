@@ -4,7 +4,6 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.Arrays;
 
 import javax.swing.*;
 
@@ -27,13 +26,10 @@ public class Aleatoire implements ActionListener{
             orchestrateur.getPartie().getJoueur1().getMer().vider();
             orchestrateur.getPartie().getJoueur1().getFlotte().clear();
 
-            System.out.println( Arrays.toString( orchestrateur.getPartie().getLongueurs()));
 
-            orchestrateur.getPartie().getJoueur1().placerBateau(5, new Position(0, 9), false);
-            orchestrateur.getPartie().getJoueur1().placerBateau(4, new Position(5, 3), true);
-            orchestrateur.getPartie().getJoueur1().placerBateau(3, new Position(4, 1), true);
-            orchestrateur.getPartie().getJoueur1().placerBateau(2, new Position(0, 0), false);
+            orchestrateur.getPartie().getJoueur1().placerBateauxAleatoirement(orchestrateur.getPartie().getLongueurs());
 
+            
             panelApp.setNbPlace(orchestrateur.getPartie().getJoueur1().getFlotte().size());
 
             // Récupérer les bateaux placés

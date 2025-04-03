@@ -125,6 +125,50 @@ public abstract class Joueur extends AbstractModeleEcoutable {
         return Objects.hash(nom, mer, flotte);
     }   
 
+    /**
+     * Place aléatoirement tous les bateaux de la flotte du joueur.
+     * Continue d'essayer jusqu'à ce que tous les bateaux soient placés avec succès.
+     * 
+     * @param longueursBateaux Tableau contenant les longueurs des bateaux à placer
+     */
+    public void placerBateauxAleatoirement(Integer[] longueursBateaux) {
+        // On vide d'abord la flotte et la mer pour éviter des conflits
+        for (Bateau bateau : new ArrayList<>(flotte)) {
+            retirerBateau(bateau);
+        }
+        
+        java.util.Random random = new java.util.Random();
+        int tailleMer = mer.getTaille();
+        
+        // Pour chaque longueur de bateau à placer
+        for (int longueur : longueursBateaux) {
+            boolean bateauPlace = false;
+            
+            // Continue d'essayer jusqu'à ce que le bateau soit placé
+            while (!bateauPlace) {
+                // Choix aléatoire de l'orientation
+                boolean estHorizontal = random.nextBoolean();
+                
+                // Calcul des limites pour le placement en fonction de l'orientation
+                int maxX = estHorizontal ? tailleMer - longueur : tailleMer - 1;
+                int maxY = estHorizontal ? tailleMer - 1 : tailleMer - longueur;
+                
+                if (maxX < 0 || maxY < 0) {
+                    // Si les dimensions ne permettent pas de placer ce bateau, on passe au suivant
+                    continue;
+                }
+                
+                // Génération d'une position aléatoire valide
+                int x = random.nextInt(maxX + 1);
+                int y = random.nextInt(maxY + 1);
+                Position pos = new Position(x, y);
+                
+                // Tentative de placement
+                bateauPlace = placerBateau(longueur, pos, estHorizontal);
+            }
+        }
+    }
+
 
     @Override
     public String toString() {
@@ -134,6 +178,8 @@ public abstract class Joueur extends AbstractModeleEcoutable {
                 ", flotte=" + flotte +
                 '}';
     }
+
+    
 
 }
 
