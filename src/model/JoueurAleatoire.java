@@ -8,22 +8,17 @@ public class JoueurAleatoire extends Joueur  {
     private int CHASSE = 0;
     private int CIBLE = 1;
     private int mode = CHASSE;
-    private double[][] grilleProba = new double[10][10];
 
     private Queue<Position> cibles = new LinkedList<>();
 
-
     public JoueurAleatoire(String nom, Mer mer) {
         super(nom, mer);
-        ecouteurs = new ArrayList<>();
     }
-
 
     private void changerMode() {
         if (mode == CHASSE) {
             if (historiqueTirs.size() > 0) {
                 if (historiqueTirs.get(historiqueTirs.size() - 1).getATouche()) {
-                    // System.out.println("Je suis passé en mode cible");
                     mode = CIBLE;
                 }
             }
@@ -32,11 +27,6 @@ public class JoueurAleatoire extends Joueur  {
                 mode = CHASSE;
             }
         }
-    }
-
-    
-    public double[][] getGrilleProba() {
-        return grilleProba;
     }
 
     @Override
@@ -63,7 +53,6 @@ public class JoueurAleatoire extends Joueur  {
         }
         else if (mode == CIBLE) {
             Tir dernierTir = historiqueTirs.get(historiqueTirs.size() - 1);
-            System.out.println("Dernier tir : " + dernierTir);
             
             if (dernierTir.getATouche()) {
                 // Si touché, on ajoute les adjacents s'ils n'ont pas été tirés
@@ -74,14 +63,11 @@ public class JoueurAleatoire extends Joueur  {
                 ajouterCible(l + 1, c); // Bas
                 ajouterCible(l, c - 1); // Gauche
                 ajouterCible(l, c + 1); // Droite
-                System.out.println("Cibles restantes avant choix : " + cibles);
+                // System.out.println("Cibles restantes avant choix : " + cibles);
 
             }
     
-            // Sélection de la prochaine cible
             prochaineCible = cibles.remove();
-            
-            
         }
 
         return prochaineCible;
@@ -96,23 +82,4 @@ public class JoueurAleatoire extends Joueur  {
             }
         }
     }
-
-
-    @Override
-    public void ajouterEcouteur(EcouteurModele e) {
-        ecouteurs.add(e);
-    }
-
-    @Override
-    public void retirerEcouteur(EcouteurModele e) {
-        ecouteurs.remove(e);
-    }
-
-    @Override
-    public void notifier() {
-        for (EcouteurModele e : ecouteurs) {
-            e.modeleMisAJour(this);
-        }
-    }
-    
 }

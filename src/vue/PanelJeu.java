@@ -16,7 +16,6 @@ public class PanelJeu extends JPanel {
 	private Orchestrateur orchestrateur;
 	private PanelMer panel1;
 	private PanelMer panel2;
-	private PanelProba panelProba;
 	private int compteur = 0;
 	JLabel partieMoment;
 	private JPanel panelControl;
@@ -28,12 +27,10 @@ public class PanelJeu extends JPanel {
 	private int nbBateaux;
 	private JFrame frame;
 
-	public PanelJeu(Orchestrateur orchestrateur, PanelMer panel1, PanelMer panel2, PanelProba panelProba,
-			JFrame frame) {
+	public PanelJeu(Orchestrateur orchestrateur, PanelMer panel1, PanelMer panel2,JFrame frame) {
 		this.orchestrateur = orchestrateur;
 		this.panel1 = panel1;
 		this.panel2 = panel2;
-		this.panelProba = panelProba;
 		this.frame = frame;
 		nbPlace = 0;
 		nbBateaux = orchestrateur.getPartie().getLongueurs().length;
@@ -163,18 +160,28 @@ public class PanelJeu extends JPanel {
 		nouvellePartie.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				// Vide les mers
-				orchestrateur.getPartie().getJoueur1().getMer().vider();
-				orchestrateur.getPartie().getJoueur2().getMer().vider();
-
-				// Vider les flottes
-				orchestrateur.getPartie().getJoueur1().getFlotte().clear();
-				orchestrateur.getPartie().getJoueur2().getFlotte().clear();
-
-				PanelJeu panelJeu = new PanelJeu(orchestrateur, panel1, panel2, panelProba, frame);
-				frame.setContentPane(panelJeu);
-				frame.revalidate();
-				frame.repaint();
+				// Création du modèle
+                int tailleGrille = 10;
+                Integer[] longueurs;
+                longueurs = new Integer[]{5, 4, 3, 2};
+                Mer mer1 = new Mer(tailleGrille);
+                Mer mer2 = new Mer(tailleGrille);
+        
+                // Création des joueurs et de la partie
+                Humain joueur1 = new Humain(orchestrateur.getPartie().getJoueur1().getNom(), mer1);
+                JoueurAleatoire joueur2 = new JoueurAleatoire("Ordinateur", mer2);
+                // joueur2.setGraphiqueActif(false);
+                Partie partie = new Partie(joueur1, joueur2, tailleGrille, longueurs);
+        
+                // Création des vues
+                PanelMer panelMer1 = new PanelMer(mer1);
+                PanelMer panelMer2 = new PanelMer(mer2, false);
+                Orchestrateur orchestrateur = new Orchestrateur(partie);
+                panelMer2.ajouterMouseListener(new MerMouseListener(panelMer2, joueur1));
+                PanelJeu panelApp = new PanelJeu(orchestrateur,panelMer1,panelMer2,frame);
+                frame.setContentPane(panelApp);
+                frame.repaint();
+                frame.revalidate();
 			}
 		});
 		JPanel buttons = new JPanel();
@@ -241,8 +248,6 @@ public class PanelJeu extends JPanel {
 				System.out.println("On entre dans demarrer partie:" + verifierNbPlace() + "\n" + "Le gagnaaant est"
 						+ orchestrateur.getPartie().gagnant() + "\n");
 
-                System.out.println("Nombre de baata pakce " + nbPlace);
-                System.out.println("Nombre de baata total " + nbBateaux);
 				JOptionPane.showMessageDialog(null, "Finissez de placer vos bateaux " , "Impossible de démarrer",
 						JOptionPane.ERROR_MESSAGE);
 			}

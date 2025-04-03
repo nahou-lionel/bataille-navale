@@ -38,10 +38,12 @@ public class Placer implements ActionListener {
             int nbPlace = panelApp.getNbPlace();
             List<Bateau> bateaux = orchestrateur.getPartie().getJoueur1().getFlotte();
             boolean existe = false;
+            Bateau bat = null;
             for (Bateau b : bateaux) {
                 if (b.getLongueur() == taille) {
                     orchestrateur.getPartie().getJoueur1().retirerBateau(b);
                     existe = true;
+                    bat = b;
                     break;
                 }
             }
@@ -53,6 +55,10 @@ public class Placer implements ActionListener {
                     panelApp.setNbPlace(nbPlace + 1);
                 }
             } else {
+                //Si le bateau existe deja et qu'il n'a pas pu etre placé on garde sa position initiale
+                if (existe) {
+                    orchestrateur.getPartie().getJoueur1().placerBateau(bat.getLongueur(), bat.getP(), bat.getOrientation());
+                }
                 JOptionPane.showMessageDialog(null, "Position impossible!", "Erreur", JOptionPane.ERROR_MESSAGE);
             }
         }

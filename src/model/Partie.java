@@ -38,7 +38,7 @@ public class Partie {
 		if(joueur1.getFlotte().isEmpty() && joueur2.getFlotte().isEmpty()) {
 			return null;
 		}
-		
+
 		if (aGagne(joueur1)) {
 			return joueur1;
 		}

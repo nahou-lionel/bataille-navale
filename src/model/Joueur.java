@@ -8,7 +8,7 @@ import java.util.Objects;
  * La classe Joueur représente un joueur dans le jeu de bataille navale.
  * Elle possède un nom, une grille de jeu (Mer) et une flotte de bateaux.
  */
-public abstract class Joueur extends AbstractModeleEcoutable {
+public abstract class Joueur {
     // Nom du joueur
     private String nom;
     // La grille de jeu du joueur
@@ -178,8 +178,5 @@ public abstract class Joueur extends AbstractModeleEcoutable {
                 ", flotte=" + flotte +
                 '}';
     }
-
-    
-
 }
 

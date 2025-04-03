@@ -27,19 +27,4 @@ public class Humain extends Joueur {
             return this.positionChoisie;
         }
     }
-
-    @Override
-    public void ajouterEcouteur(EcouteurModele e) {
-        throw new UnsupportedOperationException("Unimplemented method 'ajouterEcouteur'");
-    }
-
-    @Override
-    public void retirerEcouteur(EcouteurModele e) {
-        throw new UnsupportedOperationException("Unimplemented method 'retirerEcouteur'");
-    }
-
-    @Override
-    public void notifier() {
-        throw new UnsupportedOperationException("Unimplemented method 'notifier'");
-    }
 }

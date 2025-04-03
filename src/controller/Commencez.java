@@ -14,7 +14,6 @@ import vue.PanelJeu;
 //import model.Partie;
 import vue.PanelApp;
 import vue.PanelMer;
-import vue.PanelProba;
 
 public class Commencez implements ActionListener {
     private JFrame frame;
@@ -26,7 +25,7 @@ public class Commencez implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         
-       
+
         String nomJoueur = JOptionPane.showInputDialog(frame, "Entrez votre nom de joueur");
 
         
@@ -50,7 +49,7 @@ public class Commencez implements ActionListener {
                 return;
             }
         }
-       
+
         afficherZoneJeu(nomJoueur);
     }
 
@@ -62,7 +61,7 @@ public class Commencez implements ActionListener {
     }
 
     // Méthode  pour lancer le jeu
-    private void afficherZoneJeu(String nomJoueur) {
+    public void afficherZoneJeu(String nomJoueur) {
        // Création du modèle
         int tailleGrille = 10;
         Integer[] longueurs;
@@ -72,17 +71,16 @@ public class Commencez implements ActionListener {
 
         // Création des joueurs et de la partie
         Humain joueur1 = new Humain(nomJoueur, mer1);
-        JoueurAleatoire joueur2 = new JoueurAleatoire("Joueur 2", mer2);
+        JoueurAleatoire joueur2 = new JoueurAleatoire("Ordinateur", mer2);
         // joueur2.setGraphiqueActif(false);
         Partie partie = new Partie(joueur1, joueur2, tailleGrille, longueurs);
 
         // Création des vues
         PanelMer panelMer1 = new PanelMer(mer1);
         PanelMer panelMer2 = new PanelMer(mer2, false);
-        PanelProba panelProba = new PanelProba(joueur2);
         Orchestrateur orchestrateur = new Orchestrateur(partie);
         panelMer2.ajouterMouseListener(new MerMouseListener(panelMer2, joueur1));
-        PanelJeu panelApp = new PanelJeu(orchestrateur,panelMer1,panelMer2,panelProba,frame);
+        PanelJeu panelApp = new PanelJeu(orchestrateur,panelMer1,panelMer2,frame);
         frame.setContentPane(panelApp);
         frame.repaint();
         frame.revalidate();

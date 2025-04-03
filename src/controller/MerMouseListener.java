@@ -40,6 +40,7 @@ public class MerMouseListener extends MouseAdapter {
         // Récupération des marges et de la taille des cellules
         int marge = panelMer.getMarge();
         int tailleCellule = panelMer.getTailleCellule();
+        int tailleGrille = panelMer.getMer().getTaille();
 
         // Vérification si le clic est dans les limites de la grille
         if (e.getX() < marge || e.getX() > marge + tailleCellule * panelMer.getMer().getGrilleBateau().length
@@ -51,11 +52,16 @@ public class MerMouseListener extends MouseAdapter {
         int col = (e.getX() - marge) / tailleCellule;
         int li = (e.getY() - marge) / tailleCellule;
 
-        Position pos = new Position(li, col);
+        // Vérification supplémentaire pour s'assurer que les indices sont valides
+        if (li >= 0 && li < tailleGrille && col >= 0 && col < tailleGrille) {
+            Position pos = new Position(li, col);
 
-        synchronized (joueur) {
-            joueur.setPositionChoisie(pos);
-            joueur.notify();
+            synchronized (joueur) {
+                joueur.setPositionChoisie(pos);
+                joueur.notify();
+            }
+        }else{
+            return;
         }
 
     }
