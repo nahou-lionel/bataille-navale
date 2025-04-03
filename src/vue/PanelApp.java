@@ -8,8 +8,7 @@ import javax.swing.border.EmptyBorder;
 
 public class PanelApp extends JPanel {
     private ImageIcon imageShip;
-    private ImageIcon fuseeIcon1;
-    private ImageIcon fuseeIcon2;
+
     private String cheminImage = "/assets/shipstyled.jpeg";   
     private JButton buttonCommencer;
     private Color color = new Color(13, 30, 44);

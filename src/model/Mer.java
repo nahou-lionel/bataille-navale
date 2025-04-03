@@ -30,6 +30,26 @@ public class Mer extends AbstractModeleEcoutable {
         this.ecouteurs = new ArrayList<>();
     }
 
+    public void vider(){
+        for (int i = 0; i < grilleBateau.length; i++) {
+            for (int j = 0; j < grilleBateau[i].length; j++) {
+                grilleBateau[i][j] = null;
+                grilleTir[i][j] = null;
+            }
+        }
+    }
+
+    public void retirerBateau(Bateau b) {
+        for (int i = 0; i < grilleBateau.length; i++) {
+            for (int j = 0; j < grilleBateau[i].length; j++) {
+                if (grilleBateau[i][j] == b) {
+                    grilleBateau[i][j] = null;
+                }
+            }
+        }
+        notifier();
+    }
+
     public int getTaille() {
         return taille;
     }

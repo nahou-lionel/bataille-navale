@@ -35,7 +35,7 @@ public abstract class Joueur extends AbstractModeleEcoutable {
     }
     
     public Tir[][] getTirsEffectues() {
-        return tirsEffectues;
+        return this.tirsEffectues;
     }
 
     public List<Integer> getLongueursAdvCoules() {

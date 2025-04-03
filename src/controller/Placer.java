@@ -4,7 +4,8 @@ import java.awt.event.ActionListener;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import model.Orchestrateur;
-import model.Position;
+import java.util.*;
+import model.*;
 import vue.PanelJeu;
 
 public class Placer implements ActionListener {
@@ -26,27 +27,36 @@ public class Placer implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         boolean horizontal = comboOrientation.getSelectedItem().equals("H");
-        String saisie = entrer.getText();
+        String saisie = entrer.getText().trim();
         saisie = saisie.toUpperCase();
         char [] carac = saisie.toCharArray();
         if(saisie.length()!=2){
             JOptionPane.showMessageDialog(null, "Mauvaise combinaison de cellule","Cellule incorrecte",JOptionPane.ERROR_MESSAGE);
         }
         else{
+            // Si il y avait des ref dans la grille du bateau de taille n
+            int nbPlace = panelApp.getNbPlace();
+            List<Bateau> bateaux = orchestrateur.getPartie().getJoueur1().getFlotte();
+            boolean existe = false;
+            for (Bateau b : bateaux) {
+                if (b.getLongueur() == taille) {
+                    orchestrateur.getPartie().getJoueur1().getFlotte().remove(b);
+                    orchestrateur.getPartie().getJoueur1().getMer().retirerBateau(b);
+                    existe = true;
+                    break;
+                }
+            }
+
             int ligne = carac[0] -'0';
             int colonne = carac[1] - 'A';
             if (orchestrateur.getPartie().getJoueur1().placerBateau(taille, new Position(ligne, colonne), horizontal)) {
-                panelApp.ajouterNbPlace(1);
+                if (!existe) {
+                    panelApp.setNbPlace(nbPlace + 1);
+                }
             } else {
                 JOptionPane.showMessageDialog(null, "Position impossible!", "Erreur", JOptionPane.ERROR_MESSAGE);
             }
         }
         
-
-    
-       
     }
-    
- 
-  
 }

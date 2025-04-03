@@ -14,9 +14,8 @@ public class Humain extends Joueur {
 
     @Override
     public Position choisirPosTir() {
-      
         synchronized (this) {
-            positionChoisie = null;
+            this.positionChoisie = null;
             
             try {
                 // Attendre qu'une position soit choisie
@@ -25,8 +24,7 @@ public class Humain extends Joueur {
                 Thread.currentThread().interrupt();
                 return null;
             }
-            System.out.println("Position choisie : " + positionChoisie);
-            return positionChoisie;
+            return this.positionChoisie;
         }
     }
 

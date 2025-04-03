@@ -21,7 +21,7 @@ public class Partie {
 		this.longueurs = longueurs;
 	}
 
-	public boolean aGagene(Joueur j){
+	public boolean aGagne(Joueur j){
 		Joueur jAdv = (j == joueur1) ? joueur2 : joueur1;
 
 		for(Bateau b : jAdv.getFlotte()) {
@@ -35,11 +35,14 @@ public class Partie {
 	}
 
 	public Joueur gagnant() {
+		if(joueur1.getFlotte().isEmpty() && joueur2.getFlotte().isEmpty()) {
+			return null;
+		}
 		
-		if (aGagene(joueur1)) {
+		if (aGagne(joueur1)) {
 			return joueur1;
 		}
-		if (aGagene(joueur2)) {
+		if (aGagne(joueur2)) {
 			return joueur2;
 		}
 		

@@ -44,6 +44,7 @@ public class PanelMer extends JPanel implements EcouteurModele {
 
     }
 
+
     public PanelMer(Mer mer,boolean afficheBateau){
         this(mer);
         this.afficheBateau = afficheBateau;

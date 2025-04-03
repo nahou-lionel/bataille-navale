@@ -64,9 +64,9 @@ public class Commencez implements ActionListener {
     // Méthode  pour lancer le jeu
     private void afficherZoneJeu(String nomJoueur) {
        // Création du modèle
-       int tailleGrille = 10;
-       Integer[] longueurs;
-       longueurs = new Integer[]{2};
+        int tailleGrille = 10;
+        Integer[] longueurs;
+        longueurs = new Integer[]{5, 4, 3, 2};
         Mer mer1 = new Mer(tailleGrille);
         Mer mer2 = new Mer(tailleGrille);
 
