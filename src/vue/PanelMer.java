@@ -91,16 +91,18 @@ public class PanelMer extends JPanel implements EcouteurModele {
         bateauxDessines.clear();
         int nbCase = mer.getGrilleBateau().length;
         g.setColor(color2);
+        
     
         int x = marge + (tailleCellule / 2);
-        for (int col = 0; col < nbCase; col++) {
-            g.drawString("" + col, x, marge / 2);
+        for (int l = 0; l < nbCase; l++) {
+            g.drawString("" + l, marge / 2, x);
             x += tailleCellule;
         }
-    
+
         int y = marge + (tailleCellule / 2);
-        for (int l = 0; l < nbCase; l++) {
-            g.drawString("" + l, marge / 2, y);
+        for (int col = 0; col < nbCase; col++) {
+            char lettre = (char) ('A' + col);
+            g.drawString(String.valueOf(lettre), y, marge / 2);
             y += tailleCellule;
         }
     

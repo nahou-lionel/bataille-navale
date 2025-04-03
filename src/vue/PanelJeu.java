@@ -15,6 +15,7 @@ public class PanelJeu extends JPanel {
     private Orchestrateur orchestrateur;
     private PanelMer panel1;
     private PanelMer panel2;
+    private int compteur = 0 ;
     JLabel partieMoment;
     private JPanel panelControl;
     private JPanel panelPlaceBateau;
@@ -66,12 +67,12 @@ public class PanelJeu extends JPanel {
         for(int i = 0;i<nbBateaux;i++){
             JPanel panel = new JPanel();
             panel.setBackground(color3);
-            panel.setPreferredSize(new Dimension(900, 80));
+            panel.setPreferredSize(new Dimension(700, 80));
             panel.setMaximumSize(panel.getPreferredSize());
-        panel.putClientProperty("FlatLaf.style", "arc: 20");
+            panel.putClientProperty("FlatLaf.style", "arc: 20");
             panel.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 15));
             panel.setAlignmentX(Component.CENTER_ALIGNMENT);
-        ImageIcon image = new ImageIcon(getClass().getResource("/assets/SeaWarfareSet/bat-" + (nbBateaux - i + 1) + ".png"));
+            ImageIcon image = new ImageIcon(getClass().getResource("/assets/SeaWarfareSet/bat-" + (nbBateaux - i + 1) + ".png"));
             BufferedImage bufferedImage = new BufferedImage(image.getIconWidth(), image.getIconHeight(), BufferedImage.TYPE_INT_ARGB);
             Graphics2D g2d = bufferedImage.createGraphics();
             g2d.drawImage(image.getImage(), 0, 0, null);
@@ -83,30 +84,19 @@ public class PanelJeu extends JPanel {
            label2.setFont(new Font("Arial", Font.BOLD, 14));
            label2.setForeground(Color.WHITE);
             panel.add(label2);
-            JLabel ligneL = new JLabel("LIGNE");
-            ligneL.setFont(new Font("Arial", Font.BOLD, 14));
-            ligneL.setForeground(Color.WHITE);
-            panel.add(ligneL);
-            JSpinner spinnerLigne = new JSpinner(new SpinnerNumberModel(0, 0, 9, 1));
-            spinnerLigne.setPreferredSize(new Dimension(50,25));
-            spinnerLigne.setMinimumSize(spinnerLigne.getPreferredSize());
-            spinnerLigne.setMaximumSize(spinnerLigne.getPreferredSize());
-            spinnerLigne.setBackground(color3);
-            spinnerLigne.setForeground(Color.WHITE);
-            panel.add(spinnerLigne);
-            JLabel colonneL = new JLabel("COLONNE");
-            colonneL.setFont(new Font("Arial", Font.BOLD, 14));
-            colonneL.setForeground(Color.WHITE);
-            panel.add(colonneL);
-            JSpinner spinnerColonne = new JSpinner(new SpinnerNumberModel(0, 0, 9, 1));
-            spinnerColonne.setPreferredSize(new Dimension(50,25));
-            spinnerColonne.setMinimumSize(spinnerColonne.getPreferredSize());
-            spinnerColonne.setMaximumSize(spinnerColonne.getPreferredSize());
-            // spinnerColonne.setBackground(Color.WHITE);
-            // spinnerColonne.setForeground(color);
-            spinnerColonne.setBackground(color3);
-            spinnerColonne.setForeground(Color.WHITE);
-            panel.add(spinnerColonne);
+            JLabel cellule = new JLabel("CELLULE");
+            cellule.setFont(new Font("Arial", Font.BOLD, 14));
+            cellule.setForeground(Color.WHITE);
+            panel.add(cellule);
+            JTextField entrer = new JTextField();
+          entrer.putClientProperty("JTextField.placeholderText", "??");
+          entrer.setBackground(color2);
+          entrer.setForeground(Color.WHITE);
+          entrer.setPreferredSize(new Dimension(40,30));
+          entrer.setMinimumSize(entrer.getPreferredSize());
+         entrer.setFont(new Font("Arial", Font.BOLD, 14));
+          entrer.setMaximumSize(entrer.getPreferredSize());
+          panel.add(entrer);
             String[] orientations = {"H", "V"};
           JComboBox<String> comboOrientation = new JComboBox<>(orientations);
           comboOrientation.setPreferredSize(new Dimension(50,25));
@@ -115,9 +105,10 @@ public class PanelJeu extends JPanel {
           comboOrientation.setBackground(color3);
           comboOrientation.setForeground(Color.WHITE);
           panel.add(comboOrientation);
+         
             JButton button = new  JButton("PLACER");
             button.setFont(new Font("Arial", Font.BOLD, 12));
-         button.addActionListener(new Placer(orchestrateur, (nbBateaux - i+1), this, spinnerLigne, spinnerColonne, comboOrientation));
+         button.addActionListener(new Placer(orchestrateur, (nbBateaux - i+1), this,comboOrientation,entrer));
             button.setBackground(Color.ORANGE);
             button.setForeground(Color.WHITE);
             panel.add(button);
@@ -138,7 +129,11 @@ public class PanelJeu extends JPanel {
         demarrer.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                demarrerPartie();
+
+                    demarrerPartie();
+                    System.out.println(orchestrateur.getPartie().gagnant());
+               
+               
             }
         });
         JButton aleatoire = new JButton("ALEATOIRE");
@@ -189,7 +184,9 @@ public class PanelJeu extends JPanel {
 
     //Méthode pour démarrer une partie
     public void  demarrerPartie(){
-        if(verifierNbPlace()){
+        if(verifierNbPlace()&&compteur==0){
+            compteur ++;
+            System.out.println("On entre dans demarrer partie:"+verifierNbPlace()+"\n"+"Le gagnaaant est"+orchestrateur.getPartie().gagnant()+"\n");
             System.out.println("Partie démarrée");
             activerPlacementBateau(false);
             panelPlaceBateau.setVisible(false);
@@ -219,17 +216,37 @@ public class PanelJeu extends JPanel {
                     partieMoment.setText("PARTIE TERMINEE");
                 }
             }).start();
-            
+
         }
        
         else{
+           if((!verifierNbPlace())&&compteur==0){
+            System.out.println("On entre dans demarrer partie:"+verifierNbPlace()+"\n"+"Le gagnaaant est"+orchestrateur.getPartie().gagnant()+"\n");
             JOptionPane.showMessageDialog(null,
                 "Finissez de placer vos bateaux",
                 "Impossible de démarrer",
                 JOptionPane.ERROR_MESSAGE
             );
-            
+           }
+
+           else{
+                if(orchestrateur.getPartie().estFini()){
+                    JOptionPane.showMessageDialog(null,
+                    "Appuyez sur recommencer",
+                    "Partie terminée",
+                    JOptionPane.INFORMATION_MESSAGE
+                );
+                } 
+           }
         }
+    }
+
+    public void demanderRecommencer(){   
+        JOptionPane.showMessageDialog(null,
+        "Appuyer sur recommencer",
+        "Partie déja terminée",
+        JOptionPane.ERROR_MESSAGE
+    );
     }
 
     public void activerPlacementBateau(boolean active) {

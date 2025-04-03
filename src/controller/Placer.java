@@ -12,29 +12,39 @@ public class Placer implements ActionListener {
    
     private int taille;
     private PanelJeu panelApp;
-    private JSpinner spinnerLigne;
-    private JSpinner spinnerColonne;
+    
     private JComboBox<String> comboOrientation;
-    public Placer(Orchestrateur orchestrateur, int taille, PanelJeu panelApp, JSpinner spinnerLigne, JSpinner spinnerColonne, JComboBox<String> comboOrientation){
+    private JTextField entrer;
+    public Placer(Orchestrateur orchestrateur, int taille, PanelJeu panelApp, JComboBox<String> comboOrientation,JTextField entrer){
         this.orchestrateur = orchestrateur;
         this.taille = taille;
         this.panelApp = panelApp;
-        this.spinnerLigne = spinnerLigne;
-        this.spinnerColonne = spinnerColonne;
         this.comboOrientation = comboOrientation;
+        this.entrer = entrer;
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        int ligne = (Integer) spinnerLigne.getValue();
-        int colonne = (Integer) spinnerColonne.getValue();
         boolean horizontal = comboOrientation.getSelectedItem().equals("H");
-    
-        if (orchestrateur.getPartie().getJoueur1().placerBateau(taille, new Position(ligne, colonne), horizontal)) {
-            panelApp.ajouterNbPlace(1);
-        } else {
-            JOptionPane.showMessageDialog(null, "Position impossible!", "Erreur", JOptionPane.ERROR_MESSAGE);
+        String saisie = entrer.getText();
+        saisie = saisie.toUpperCase();
+        char [] carac = saisie.toCharArray();
+        if(saisie.length()!=2){
+            JOptionPane.showMessageDialog(null, "Mauvaise combinaison de cellule","Cellule incorrecte",JOptionPane.ERROR_MESSAGE);
         }
+        else{
+            int ligne = carac[0] -'0';
+            int colonne = carac[1] - 'A';
+            if (orchestrateur.getPartie().getJoueur1().placerBateau(taille, new Position(ligne, colonne), horizontal)) {
+                panelApp.ajouterNbPlace(1);
+            } else {
+                JOptionPane.showMessageDialog(null, "Position impossible!", "Erreur", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+        
+
+    
+       
     }
     
  

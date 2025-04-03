@@ -14,22 +14,8 @@ public class Humain extends Joueur {
 
     @Override
     public Position choisirPosTir() {
-        // attenteClic = true;
-        // // Attendre que positionChoisie soit définie par le clic
-        // while (positionChoisie == null) {
-        //     try {
-        //         Thread.sleep(100); // Attente de 100ms
-        //     } catch (InterruptedException e) {
-        //         e.printStackTrace();
-        //     }
-        // }
-        // Position pos = positionChoisie;
-        // positionChoisie = null; // Réinitialiser pour le prochain tour
-        // attenteClic = false;
-        // return pos;
-
+      
         synchronized (this) {
-            // Plus besoin de attenteClic = true
             positionChoisie = null;
             
             try {
@@ -40,26 +26,22 @@ public class Humain extends Joueur {
                 return null;
             }
             System.out.println("Position choisie : " + positionChoisie);
-            // Plus besoin de attenteClic = false
             return positionChoisie;
         }
     }
 
     @Override
     public void ajouterEcouteur(EcouteurModele e) {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'ajouterEcouteur'");
     }
 
     @Override
     public void retirerEcouteur(EcouteurModele e) {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'retirerEcouteur'");
     }
 
     @Override
     public void notifier() {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'notifier'");
     }
 }
