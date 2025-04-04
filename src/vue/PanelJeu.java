@@ -26,6 +26,9 @@ public class PanelJeu extends JPanel {
 	private Color color3 = new Color(16, 35, 57);
 	private int nbBateaux;
 	private JFrame frame;
+	private JButton demarrer;
+	private JButton aleatoire;
+	private JButton nouvellePartie;
 
 	public PanelJeu(Orchestrateur orchestrateur, PanelMer panel1, PanelMer panel2,JFrame frame) {
 		this.orchestrateur = orchestrateur;
@@ -59,6 +62,7 @@ public class PanelJeu extends JPanel {
 		this.add(partieMoment);
 		this.add(Box.createVerticalStrut(20));
 		this.add(panelControl);
+		placerBoutonPartie();
 		creerZoneConfigBateau();
 		this.add(Box.createVerticalStrut(20));
 		this.add(panelPlaceBateau);
@@ -121,83 +125,87 @@ public class PanelJeu extends JPanel {
 			panelPlaceBateau.add(Box.createVerticalStrut(10));
 
 		}
-		// Boutton pour lancer le jeu
-		JButton demarrer = new JButton("DEMARRER");
-		demarrer.setBackground(Color.ORANGE);
-		demarrer.setForeground(Color.WHITE);
-		demarrer.setFocusPainted(getFocusTraversalKeysEnabled());
-		demarrer.setFont(new Font("Arial", Font.BOLD, 12));
-		demarrer.setPreferredSize(new Dimension(150, 35));
-		demarrer.setMinimumSize(demarrer.getPreferredSize());
-		demarrer.setMaximumSize(demarrer.getPreferredSize());
-		demarrer.setAlignmentX(Component.CENTER_ALIGNMENT);
-		demarrer.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent e) {
-
-				demarrerPartie();
-				System.out.println(orchestrateur.getPartie().gagnant());
-
-			}
-		});
-		JButton aleatoire = new JButton("ALEATOIRE");
-		aleatoire.setBackground(color3);
-		aleatoire.setForeground(Color.WHITE);
-		aleatoire.setFont(new Font("Arial", Font.BOLD, 12));
-		aleatoire.setPreferredSize(new Dimension(150, 35));
-		aleatoire.setMinimumSize(demarrer.getPreferredSize());
-		aleatoire.setMaximumSize(demarrer.getPreferredSize());
-		aleatoire.setAlignmentX(Component.CENTER_ALIGNMENT);
-		aleatoire.addActionListener(new Aleatoire(orchestrateur, this));
-		JButton nouvellePartie = new JButton("RECOMMENCER");
-		nouvellePartie.setBackground(color3);
-		nouvellePartie.setForeground(Color.WHITE);
-		nouvellePartie.setFont(new Font("Arial", Font.BOLD, 12));
-		nouvellePartie.setPreferredSize(new Dimension(150, 35));
-		nouvellePartie.setMinimumSize(demarrer.getPreferredSize());
-		nouvellePartie.setMaximumSize(demarrer.getPreferredSize());
-		nouvellePartie.setAlignmentX(Component.CENTER_ALIGNMENT);
-		nouvellePartie.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				// Création du modèle
-                int tailleGrille = 10;
-                Integer[] longueurs;
-                longueurs = new Integer[]{5, 4, 3, 2};
-                Mer mer1 = new Mer(tailleGrille);
-                Mer mer2 = new Mer(tailleGrille);
-        
-                // Création des joueurs et de la partie
-                Humain joueur1 = new Humain(orchestrateur.getPartie().getJoueur1().getNom(), mer1);
-                JoueurAleatoire joueur2 = new JoueurAleatoire("Ordinateur", mer2);
-                // joueur2.setGraphiqueActif(false);
-                Partie partie = new Partie(joueur1, joueur2, tailleGrille, longueurs);
-        
-                // Création des vues
-                PanelMer panelMer1 = new PanelMer(mer1);
-                PanelMer panelMer2 = new PanelMer(mer2, false);
-                Orchestrateur orchestrateur = new Orchestrateur(partie);
-                panelMer2.ajouterMouseListener(new MerMouseListener(panelMer2, joueur1));
-                PanelJeu panelApp = new PanelJeu(orchestrateur,panelMer1,panelMer2,frame);
-                frame.setContentPane(panelApp);
-                frame.repaint();
-                frame.revalidate();
-			}
-		});
-		JPanel buttons = new JPanel();
-		buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
-		buttons.setAlignmentX(Component.CENTER_ALIGNMENT);
-		buttons.setBackground(color);
-		buttons.add(Box.createVerticalStrut(10));
-		buttons.add(demarrer);
-		buttons.add(Box.createVerticalStrut(20));
-		buttons.add(aleatoire);
-		buttons.add(Box.createVerticalStrut(20));
-		buttons.add(nouvellePartie);
-		panelControl.add(buttons);
-
 	}
 
+	private void placerBoutonPartie(){
+			// Boutton pour lancer le jeu
+			 demarrer = new JButton("DEMARRER");
+			demarrer.setBackground(Color.ORANGE);
+			demarrer.setForeground(Color.WHITE);
+			demarrer.setFocusPainted(getFocusTraversalKeysEnabled());
+			demarrer.setFont(new Font("Arial", Font.BOLD, 12));
+			demarrer.setPreferredSize(new Dimension(150, 35));
+			demarrer.setMinimumSize(demarrer.getPreferredSize());
+			demarrer.setMaximumSize(demarrer.getPreferredSize());
+			demarrer.setAlignmentX(Component.CENTER_ALIGNMENT);
+			demarrer.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+	
+					demarrerPartie();
+					System.out.println(orchestrateur.getPartie().gagnant());
+	
+				}
+			});
+			// Bouton pour permettre au joueur humain de placer aléatoirement ses bateaux 
+			aleatoire = new JButton("ALEATOIRE");
+			aleatoire.setBackground(color3);
+			aleatoire.setForeground(Color.WHITE);
+			aleatoire.setFont(new Font("Arial", Font.BOLD, 12));
+			aleatoire.setPreferredSize(new Dimension(150, 35));
+			aleatoire.setMinimumSize(demarrer.getPreferredSize());
+			aleatoire.setMaximumSize(demarrer.getPreferredSize());
+			aleatoire.setAlignmentX(Component.CENTER_ALIGNMENT);
+			aleatoire.addActionListener(new Aleatoire(orchestrateur, this));
+			//Bouton pour lancer une nouvelle partie
+			nouvellePartie = new JButton("RECOMMENCER");
+			nouvellePartie.setBackground(color3);
+			nouvellePartie.setForeground(Color.WHITE);
+			nouvellePartie.setFont(new Font("Arial", Font.BOLD, 12));
+			nouvellePartie.setPreferredSize(new Dimension(150, 35));
+			nouvellePartie.setMinimumSize(demarrer.getPreferredSize());
+			nouvellePartie.setMaximumSize(demarrer.getPreferredSize());
+			nouvellePartie.setAlignmentX(Component.CENTER_ALIGNMENT);
+			nouvellePartie.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					// Création du modèle
+					int tailleGrille = 10;
+					Integer[] longueurs;
+					longueurs = new Integer[]{5, 4, 3, 2};
+					Mer mer1 = new Mer(tailleGrille);
+					Mer mer2 = new Mer(tailleGrille);
+			
+					// Création des joueurs et de la partie
+					Humain joueur1 = new Humain(orchestrateur.getPartie().getJoueur1().getNom(), mer1);
+					JoueurAleatoire joueur2 = new JoueurAleatoire("Ordinateur", mer2);
+					// joueur2.setGraphiqueActif(false);
+					Partie partie = new Partie(joueur1, joueur2, tailleGrille, longueurs);
+			
+					// Création des vues
+					PanelMer panelMer1 = new PanelMer(mer1);
+					PanelMer panelMer2 = new PanelMer(mer2, false);
+					Orchestrateur orchestrateur = new Orchestrateur(partie);
+					panelMer2.ajouterMouseListener(new MerMouseListener(panelMer2, joueur1));
+					PanelJeu panelApp = new PanelJeu(orchestrateur,panelMer1,panelMer2,frame);
+					frame.setContentPane(panelApp);
+					frame.repaint();
+					frame.revalidate();
+				}
+			});
+			JPanel buttons = new JPanel();
+			buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
+			buttons.setAlignmentX(Component.CENTER_ALIGNMENT);
+			buttons.setBackground(color);
+			buttons.add(Box.createVerticalStrut(10));
+			buttons.add(demarrer);
+			buttons.add(Box.createVerticalStrut(20));
+			buttons.add(aleatoire);
+			buttons.add(Box.createVerticalStrut(20));
+			buttons.add(nouvellePartie);
+			panelControl.add(buttons);
+	
+	}
 	// Méthode pour mettre à jour le nombre de Bateaux déja placés
 
     public void setNbPlace(int i) {
@@ -233,6 +241,7 @@ public class PanelJeu extends JPanel {
 			new Thread(new Runnable() {
 				@Override
 				public void run() {
+					aleatoire.setEnabled(false);
 					orchestrateur.jouer();
 					JOptionPane.showMessageDialog(null,
 							"La partie est terminée ! Gagnant : " + orchestrateur.getPartie().gagnant().getNom(),

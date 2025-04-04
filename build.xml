@@ -1,9 +1,10 @@
-<project name="Bataille Navale" default="compile" basedir=".">
+<project name="BatailleNavale" default="compile" basedir=".">
     <property name="sources.dir" value="src"/>
     <property name="bin.dir" value="bin"/>
     <property name="lib.dir" value="lib"/>
     <property name="doc.dir" value="doc"/>
-    <property name="dist.dir" value="dist"/>
+    <property name="jar.dir" value="dist"/>
+    <property name="jar.file" value="${jar.dir}/${ant.project.name}.jar"/>
 
     <property name="main-class"  value="Main"/>
 
@@ -19,13 +20,13 @@
         <echo message="Initialisation de ${ant.project.name}"/>
         <mkdir dir="${bin.dir}"/>
         <mkdir dir="${lib.dir}"/>
-        <mkdir dir="${dist.dir}"/>
+        <mkdir dir="${jar.dir}"/>
     </target>
 
     <target name="clean" description="Nettoyage du projet">
         <delete dir="${bin.dir}"/>
         <delete dir="${bin.doc}"/>
-        <delete dir="${dist.dir}"/>
+        <delete dir="${jar.dir}"/>
     </target>
 
     <target name="compile" depends="init" description="Compilation des classes">
@@ -45,4 +46,37 @@
         </java>
     </target>
 
+    <target name="javadoc" depends="init" description="Génération de la documentation Javadoc">
+        <javadoc destdir="${doc.dir}"
+                 author="true"
+                 version="true"
+                 use="true"
+                 windowtitle="Bataille Navale - Documentation"
+                 doctitle="Bataille Navale - Documentation"
+                 failonerror="true"
+                 encoding="UTF-8"
+                 charset="UTF-8">
+            <packageset dir="${sources.dir}" defaultexcludes="yes" />
+            <classpath refid="classpath" />
+        </javadoc>
+    </target>
+    
+    <target name="jar" depends="compile">
+        <mkdir dir="${jar.dir}"/>
+        <mkdir dir="${bin.dir}/${lib.dir}"/>
+        <copy todir="${bin.dir}/${lib.dir}" flatten="true">
+            <path refid="classpath"/>
+        </copy>
+
+        <manifestclasspath property="manifest.classpath" jarfile="${jar.file}">
+            <classpath refid="classpath"/>
+        </manifestclasspath>
+
+        <jar destfile="${jar.file}" basedir="${bin.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main-class}"/>
+                <attribute name="Class-Path" value="${manifest.classpath}"/>
+            </manifest>
+        </jar>  
+    </target>
 </project>
