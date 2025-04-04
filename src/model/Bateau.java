@@ -7,31 +7,41 @@ import java.util.Objects;
  * Un bateau possède une orientation, une longueur, une position initiale, et un nombre de touches subies.
  */
 public class Bateau {
-    /** Orientation du bateau ('v' pour vertical, 'h' pour horizontal). */
+    /** 
+     * Orientation du bateau (true pour horizontal, false pour vertical). 
+     */
     private boolean estHorizontal;
     
-    /** Longueur du bateau. */
+    /** 
+     * Longueur du bateau. 
+     */
     private int longueur;
     
-    /** Position  du bateau. */
+    /** 
+     * Position initiale du bateau. 
+     */
     private Position p;
 
-    /** Nombre de fois que le bateau a été touché. */
+    /** 
+     * Nombre de fois que le bateau a été touché. 
+     */
     private int nbTouche;
     
-    /** Indique si le bateau est coulé (true) ou non (false). */
+    /** 
+     * Indique si le bateau est coulé (true) ou non (false). 
+     */
     private boolean estCoule = false;
 
     /**
      * Constructeur de la classe Bateau.
      * 
-     * @param longueur La longueur du bateau.
-     * @param p  La position de départ du bateau.
-     * @param estHorizontal L'orientation du bateau (true pour horizontal, false pour vertical).
+     * @param longueur       La longueur du bateau.
+     * @param p              La position de départ du bateau.
+     * @param estHorizontal  L'orientation du bateau (true pour horizontal, false pour vertical).
      */
-    public Bateau(int longueur,Position p, boolean estHorizontal) {
+    public Bateau(int longueur, Position p, boolean estHorizontal) {
         this.longueur = longueur;
-        this.p = p ;
+        this.p = p;
         this.estHorizontal = estHorizontal;
         this.nbTouche = 0;
     }
@@ -50,7 +60,7 @@ public class Bateau {
     /**
      * Retourne l'orientation du bateau.
      * 
-     * @return L'orientation du bateau.
+     * @return true si le bateau est horizontal, false s'il est vertical.
      */
     public boolean getOrientation() {
         return this.estHorizontal;
@@ -66,11 +76,11 @@ public class Bateau {
     }
 
     /**
-     * Retourne la position de la ligne initiale du bateau.
+     * Retourne la position initiale du bateau.
      * 
-     * @return La ligne initiale du bateau.
+     * @return La position initiale du bateau.
      */
-    public Position  getP() {
+    public Position getP() {
         return this.p;
     }
 
@@ -92,12 +102,21 @@ public class Bateau {
         return this.estCoule;
     }
 
+    /**
+     * Retourne le hash code du bateau.
+     * 
+     * @return Le hash code basé sur les attributs du bateau.
+     */
     @Override
-    public int hashCode(){
-
+    public int hashCode() {
         return Objects.hash(estHorizontal, longueur, p, nbTouche, estCoule);
     }
 
+    /**
+     * Retourne une représentation textuelle du bateau.
+     * 
+     * @return Une chaîne de caractères représentant le bateau.
+     */
     @Override
     public String toString() {
         return "Bateau [estHorizontal=" + estHorizontal + ", longueur=" + longueur + ", p=" + p + ", nbTouche=" + nbTouche

@@ -9,12 +9,19 @@ import java.util.Objects;
  */
 public class Mer extends AbstractModeleEcoutable {
 
-    /** Grille contenant les bateaux. Chaque case peut contenir un bateau ou être vide. */
+    /** 
+     * Grille contenant les bateaux. Chaque case peut contenir un bateau ou être vide. 
+     */
     private Bateau[][] grilleBateau;
 
-    /** Grille contenant les tirs. Chaque case peut contenir un tir ou être vide. */
+    /** 
+     * Grille contenant les tirs. Chaque case peut contenir un tir ou être vide. 
+     */
     private Tir[][] grilleTir;
 
+    /**
+     * Taille de la grille (taille x taille).
+     */
     private int taille;
 
     /**
@@ -30,7 +37,10 @@ public class Mer extends AbstractModeleEcoutable {
         this.ecouteurs = new ArrayList<>();
     }
 
-    public void vider(){
+    /**
+     * Vide les grilles de bateaux et de tirs.
+     */
+    public void vider() {
         for (int i = 0; i < grilleBateau.length; i++) {
             for (int j = 0; j < grilleBateau[i].length; j++) {
                 grilleBateau[i][j] = null;
@@ -39,6 +49,11 @@ public class Mer extends AbstractModeleEcoutable {
         }
     }
 
+    /**
+     * Retire un bateau de la grille.
+     * 
+     * @param b Le bateau à retirer.
+     */
     public void retirerBateau(Bateau b) {
         for (int i = 0; i < grilleBateau.length; i++) {
             for (int j = 0; j < grilleBateau[i].length; j++) {
@@ -50,6 +65,11 @@ public class Mer extends AbstractModeleEcoutable {
         notifier();
     }
 
+    /**
+     * Retourne la taille de la grille.
+     * 
+     * @return La taille de la grille.
+     */
     public int getTaille() {
         return taille;
     }
@@ -73,8 +93,7 @@ public class Mer extends AbstractModeleEcoutable {
     }
 
     /**
-     * Méthode permettant de vérifier si un bateau peut être placé à une position donnée,
-     * et de le placer si possible.
+     * Vérifie si un bateau peut être placé à une position donnée et le place si possible.
      * 
      * @param b Le bateau à placer.
      * @return true si le bateau a pu être placé, false sinon.
@@ -84,43 +103,42 @@ public class Mer extends AbstractModeleEcoutable {
         int longueur = b.getLongueur();
         int l0 = b.getP().getLigne();
         int c0 = b.getP().getColonne();
-    
+
         int deltaLigne = estHorizontal ? 0 : 1;
         int deltaColonne = estHorizontal ? 1 : 0;
-    
-        //Vérifier si le bateau peut être placé (toutes les cases doivent être libres)
+
+        // Vérifier si le bateau peut être placé (toutes les cases doivent être libres)
         for (int i = 0; i < longueur; i++) {
             int l = l0 + i * deltaLigne;
             int c = c0 + i * deltaColonne;
-    
+
             // Vérifier si la position est dans la grille
             if (l < 0 || l >= grilleBateau.length || c < 0 || c >= grilleBateau[0].length) {
                 return false;
             }
-            
+
             // Vérifier si la case est déjà occupée
             if (grilleBateau[l][c] != null) {
                 return false;
             }
         }
-        
-        // on a vérifié que toutes les cases sont disponibles, placer le bateau
+
+        // Placer le bateau
         for (int i = 0; i < longueur; i++) {
             int l = l0 + i * deltaLigne;
             int c = c0 + i * deltaColonne;
-            grilleBateau[l][c] = b; // Placer le bateau
+            grilleBateau[l][c] = b;
         }
-        
+
         notifier();
         return true;
     }
 
     /**
-     * Méthode permettant de vérifier si un tir peut être effectué à une position donnée,
-     * et d'exécuter le tir si possible.
+     * Vérifie si un tir peut être effectué à une position donnée et l'exécute si possible.
      * 
-     * @param p La ligne où effectuer le tir.
-     * @return true si le tir a été effectué avec succès, false si la case a déjà été tirée.
+     * @param p La position où effectuer le tir.
+     * @return Le tir effectué, ou null si la case a déjà été tirée ou si la position est invalide.
      */
     public Tir placertir(Position p) {
         int l = p.getLigne();
@@ -136,13 +154,8 @@ public class Mer extends AbstractModeleEcoutable {
         } else {
             Tir nouveauTir = new Tir(p); // Création du tir
             if (grilleBateau[l][c] != null) {
-
                 nouveauTir.setAtouche(true); // Si un bateau est touché, le tir est réussi
                 grilleBateau[l][c].toucher();
-                if (grilleBateau[l][c].getEstCoule()) {
-                    
-                    nouveauTir.setACoule(true); // Si le bateau est coulé, le tir est un succès
-                }   
             }
             grilleTir[l][c] = nouveauTir; // Enregistrement du tir dans la grille
             notifier();
@@ -150,65 +163,76 @@ public class Mer extends AbstractModeleEcoutable {
         }
     }
 
+    /**
+     * Affiche la grille de la mer.
+     * 
+     * @param montrerBateau true pour afficher les bateaux, false pour ne pas les afficher.
+     */
     public void afficherMer(boolean montrerBateau) {
         int nbLignes = grilleBateau.length;
         int nbColonnes = grilleBateau[0].length;
-        
+
         // En-tête avec les numéros de colonnes
         String res = "   ";
         for (int j = 0; j < nbColonnes; j++) {
             res += j + " ";
         }
         res += "\n";
-        
+
         // Contenu de la grille
         for (int i = 0; i < nbLignes; i++) {
-            // Ajouter un espace supplémentaire pour les indices < 10 afin d'aligner
             res += (i < 10 ? i + "  " : i + " ");
-            
             for (int j = 0; j < nbColonnes; j++) {
-                if (grilleBateau[i][j] != null) { // si on a un bateau
+                if (grilleBateau[i][j] != null) {
                     if (montrerBateau) {
-                        if (grilleTir[i][j] != null) { // si on a tiré
-                            res += (grilleTir[i][j].getATouche() ? "X " : "! ");
-                        } else {
-                            res += "B ";
-                        }
+                        res += (grilleTir[i][j] != null && grilleTir[i][j].getATouche() ? "X " : "B ");
                     } else {
-                        if (grilleTir[i][j] != null) { // si on a tiré
-                            res += (grilleTir[i][j].getATouche() ? "X " : "! ");
-                        } else {
-                            res += ". ";
-                        }
+                        res += (grilleTir[i][j] != null && grilleTir[i][j].getATouche() ? "X " : ". ");
                     }
                 } else {
-                    if (grilleTir[i][j] != null) {
-                        res += "! ";
-                    } else {
-                        res += ". ";
-                    }
+                    res += (grilleTir[i][j] != null ? "! " : ". ");
                 }
             }
             res += "\n";
         }
         System.out.println(res);
     }
-    
+
+    /**
+     * Ajoute un écouteur au modèle.
+     * 
+     * @param e L'écouteur à ajouter.
+     */
     @Override
-    public void ajouterEcouteur(EcouteurModele e){
+    public void ajouterEcouteur(EcouteurModele e) {
         ecouteurs.add(e);
     }
+
+    /**
+     * Retire un écouteur du modèle.
+     * 
+     * @param e L'écouteur à retirer.
+     */
     @Override
-    public void retirerEcouteur(EcouteurModele e){
+    public void retirerEcouteur(EcouteurModele e) {
         ecouteurs.remove(e);
     }
+
+    /**
+     * Notifie tous les écouteurs que le modèle a été mis à jour.
+     */
     @Override
-    public void notifier(){
-        for (EcouteurModele e : ecouteurs){
+    public void notifier() {
+        for (EcouteurModele e : ecouteurs) {
             e.modeleMisAJour(this);
         }
     }
 
+    /**
+     * Retourne le hash code de l'objet Mer.
+     * 
+     * @return Le hash code basé sur les grilles de bateaux et de tirs.
+     */
     @Override
     public int hashCode() {
         return Objects.hash(grilleBateau, grilleTir);

@@ -6,7 +6,14 @@ package model;
  */
 public class Position {
     
+    /**
+     * Le numéro de la ligne de la position.
+     */
     private int ligne;
+
+    /**
+     * Le numéro de la colonne de la position.
+     */
     private int colonne;
 
     /**
@@ -38,6 +45,12 @@ public class Position {
         return colonne;
     }
 
+    /**
+     * Retourne une représentation textuelle de la position.
+     *
+     * @return Une chaîne de caractères représentant la position
+     *         sous la forme "Position(ligne, colonne)".
+     */
     @Override
     public String toString() {
         return "Position(" + ligne + ", " + colonne + ")";

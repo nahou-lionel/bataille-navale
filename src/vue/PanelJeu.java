@@ -12,24 +12,86 @@ import java.awt.image.BufferedImage;
 
 import model.*;
 
+/**
+ * Classe représentant le panneau principal du jeu.
+ * Ce panneau gère l'affichage des grilles des joueurs, le placement des bateaux,
+ * et les interactions pour démarrer ou recommencer une partie.
+ */
 public class PanelJeu extends JPanel {
-	private Orchestrateur orchestrateur;
-	private PanelMer panel1;
-	private PanelMer panel2;
-	private int compteur = 0;
-	JLabel partieMoment;
-	private JPanel panelControl;
-	private JPanel panelPlaceBateau;
-	private int nbPlace; // Savoir le nombre de bateaux déja placés sur la mer du Joueur
-	private Color color = new Color(13, 30, 44);
-	private Color color2 = new Color(132, 195, 254, 255);
-	private Color color3 = new Color(16, 35, 57);
-	private int nbBateaux;
-	private JFrame frame;
-	private JButton demarrer;
-	private JButton aleatoire;
-	private JButton nouvellePartie;
+	/**
+     * L'orchestrateur qui gère le déroulement de la partie.
+     */
+    private Orchestrateur orchestrateur;
 
+    /**
+     * Le panneau représentant la grille du joueur 1.
+     */
+    private PanelMer panel1;
+
+    /**
+     * Le panneau représentant la grille du joueur 2.
+     */
+    private PanelMer panel2;
+
+    /**
+     * Compteur pour suivre l'état de la partie.
+     */
+    private int compteur = 0;
+
+    /**
+     * Label affichant l'état actuel de la partie.
+     */
+    private JLabel partieMoment;
+
+    /**
+     * Panneau contenant les grilles des joueurs.
+     */
+    private JPanel panelControl;
+
+    /**
+     * Panneau pour le placement des bateaux.
+     */
+    private JPanel panelPlaceBateau;
+
+    /**
+     * Nombre de bateaux déjà placés sur la grille du joueur.
+     */
+    private int nbPlace;
+
+    /**
+     * Couleur de fond principale.
+     */
+    private Color color = new Color(13, 30, 44);
+
+    /**
+     * Couleur secondaire pour les éléments graphiques.
+     */
+    private Color color2 = new Color(132, 195, 254, 255);
+
+    /**
+     * Couleur tertiaire pour les éléments graphiques.
+     */
+    private Color color3 = new Color(16, 35, 57);
+
+    /**
+     * Nombre total de bateaux à placer.
+     */
+    private int nbBateaux;
+
+    /**
+     * La fenêtre principale du jeu.
+     */
+    private JFrame frame;
+
+	/**
+     * Constructeur de la classe PanelJeu.
+     * Initialise les panneaux et les composants nécessaires pour le jeu.
+     *
+     * @param orchestrateur L'orchestrateur de la partie.
+     * @param panel1        Le panneau représentant la grille du joueur 1.
+     * @param panel2        Le panneau représentant la grille du joueur 2.
+     * @param frame         La fenêtre principale du jeu.
+     */
 	public PanelJeu(Orchestrateur orchestrateur, PanelMer panel1, PanelMer panel2,JFrame frame) {
 		this.orchestrateur = orchestrateur;
 		this.panel1 = panel1;
@@ -62,14 +124,15 @@ public class PanelJeu extends JPanel {
 		this.add(partieMoment);
 		this.add(Box.createVerticalStrut(20));
 		this.add(panelControl);
-		placerBoutonPartie();
 		creerZoneConfigBateau();
 		this.add(Box.createVerticalStrut(20));
 		this.add(panelPlaceBateau);
 
 	}
 
-	// Méthode pour créer la zone qui permettra de placer les bâteaux
+	/**
+     * Crée la zone permettant de configurer et de placer les bateaux.
+     */
 	private void creerZoneConfigBateau() {
 		for (int i = 0; i < nbBateaux; i++) {
 			int taille = orchestrateur.getPartie().getLongueurs()[i];
@@ -125,108 +188,115 @@ public class PanelJeu extends JPanel {
 			panelPlaceBateau.add(Box.createVerticalStrut(10));
 
 		}
+		// Boutton pour lancer le jeu
+		JButton demarrer = new JButton("DEMARRER");
+		demarrer.setBackground(Color.ORANGE);
+		demarrer.setForeground(Color.WHITE);
+		demarrer.setFocusPainted(getFocusTraversalKeysEnabled());
+		demarrer.setFont(new Font("Arial", Font.BOLD, 12));
+		demarrer.setPreferredSize(new Dimension(150, 35));
+		demarrer.setMinimumSize(demarrer.getPreferredSize());
+		demarrer.setMaximumSize(demarrer.getPreferredSize());
+		demarrer.setAlignmentX(Component.CENTER_ALIGNMENT);
+		demarrer.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+
+				demarrerPartie();
+
+			}
+		});
+		JButton aleatoire = new JButton("ALEATOIRE");
+		aleatoire.setBackground(color3);
+		aleatoire.setForeground(Color.WHITE);
+		aleatoire.setFont(new Font("Arial", Font.BOLD, 12));
+		aleatoire.setPreferredSize(new Dimension(150, 35));
+		aleatoire.setMinimumSize(demarrer.getPreferredSize());
+		aleatoire.setMaximumSize(demarrer.getPreferredSize());
+		aleatoire.setAlignmentX(Component.CENTER_ALIGNMENT);
+		aleatoire.addActionListener(new Aleatoire(orchestrateur, this));
+		JButton nouvellePartie = new JButton("RECOMMENCER");
+		nouvellePartie.setBackground(color3);
+		nouvellePartie.setForeground(Color.WHITE);
+		nouvellePartie.setFont(new Font("Arial", Font.BOLD, 12));
+		nouvellePartie.setPreferredSize(new Dimension(150, 35));
+		nouvellePartie.setMinimumSize(demarrer.getPreferredSize());
+		nouvellePartie.setMaximumSize(demarrer.getPreferredSize());
+		nouvellePartie.setAlignmentX(Component.CENTER_ALIGNMENT);
+		nouvellePartie.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				// Création du modèle
+                int tailleGrille = 10;
+                Integer[] longueurs;
+                longueurs = new Integer[]{5, 4, 3, 2};
+                Mer mer1 = new Mer(tailleGrille);
+                Mer mer2 = new Mer(tailleGrille);
+        
+                // Création des joueurs et de la partie
+                Humain joueur1 = new Humain(orchestrateur.getPartie().getJoueur1().getNom(), mer1);
+                JoueurAleatoire joueur2 = new JoueurAleatoire("Ordinateur", mer2);
+                // joueur2.setGraphiqueActif(false);
+                Partie partie = new Partie(joueur1, joueur2, tailleGrille, longueurs);
+        
+                // Création des vues
+                PanelMer panelMer1 = new PanelMer(mer1);
+                PanelMer panelMer2 = new PanelMer(mer2, false);
+                Orchestrateur orchestrateur = new Orchestrateur(partie);
+                panelMer2.ajouterMouseListener(new MerMouseListener(panelMer2, joueur1));
+                PanelJeu panelApp = new PanelJeu(orchestrateur,panelMer1,panelMer2,frame);
+                frame.setContentPane(panelApp);
+                frame.repaint();
+                frame.revalidate();
+			}
+		});
+		JPanel buttons = new JPanel();
+		buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
+		buttons.setAlignmentX(Component.CENTER_ALIGNMENT);
+		buttons.setBackground(color);
+		buttons.add(Box.createVerticalStrut(10));
+		buttons.add(demarrer);
+		buttons.add(Box.createVerticalStrut(20));
+		buttons.add(aleatoire);
+		buttons.add(Box.createVerticalStrut(20));
+		buttons.add(nouvellePartie);
+		panelControl.add(buttons);
+
 	}
 
-	private void placerBoutonPartie(){
-			// Boutton pour lancer le jeu
-			 demarrer = new JButton("DEMARRER");
-			demarrer.setBackground(Color.ORANGE);
-			demarrer.setForeground(Color.WHITE);
-			demarrer.setFocusPainted(getFocusTraversalKeysEnabled());
-			demarrer.setFont(new Font("Arial", Font.BOLD, 12));
-			demarrer.setPreferredSize(new Dimension(150, 35));
-			demarrer.setMinimumSize(demarrer.getPreferredSize());
-			demarrer.setMaximumSize(demarrer.getPreferredSize());
-			demarrer.setAlignmentX(Component.CENTER_ALIGNMENT);
-			demarrer.addActionListener(new ActionListener() {
-				@Override
-				public void actionPerformed(ActionEvent e) {
-	
-					demarrerPartie();
-					System.out.println(orchestrateur.getPartie().gagnant());
-	
-				}
-			});
-			// Bouton pour permettre au joueur humain de placer aléatoirement ses bateaux 
-			aleatoire = new JButton("ALEATOIRE");
-			aleatoire.setBackground(color3);
-			aleatoire.setForeground(Color.WHITE);
-			aleatoire.setFont(new Font("Arial", Font.BOLD, 12));
-			aleatoire.setPreferredSize(new Dimension(150, 35));
-			aleatoire.setMinimumSize(demarrer.getPreferredSize());
-			aleatoire.setMaximumSize(demarrer.getPreferredSize());
-			aleatoire.setAlignmentX(Component.CENTER_ALIGNMENT);
-			aleatoire.addActionListener(new Aleatoire(orchestrateur, this));
-			//Bouton pour lancer une nouvelle partie
-			nouvellePartie = new JButton("RECOMMENCER");
-			nouvellePartie.setBackground(color3);
-			nouvellePartie.setForeground(Color.WHITE);
-			nouvellePartie.setFont(new Font("Arial", Font.BOLD, 12));
-			nouvellePartie.setPreferredSize(new Dimension(150, 35));
-			nouvellePartie.setMinimumSize(demarrer.getPreferredSize());
-			nouvellePartie.setMaximumSize(demarrer.getPreferredSize());
-			nouvellePartie.setAlignmentX(Component.CENTER_ALIGNMENT);
-			nouvellePartie.addActionListener(new ActionListener() {
-				@Override
-				public void actionPerformed(ActionEvent e) {
-					// Création du modèle
-					int tailleGrille = 10;
-					Integer[] longueurs;
-					longueurs = new Integer[]{5, 4, 3, 2};
-					Mer mer1 = new Mer(tailleGrille);
-					Mer mer2 = new Mer(tailleGrille);
-			
-					// Création des joueurs et de la partie
-					Humain joueur1 = new Humain(orchestrateur.getPartie().getJoueur1().getNom(), mer1);
-					JoueurAleatoire joueur2 = new JoueurAleatoire("Ordinateur", mer2);
-					// joueur2.setGraphiqueActif(false);
-					Partie partie = new Partie(joueur1, joueur2, tailleGrille, longueurs);
-			
-					// Création des vues
-					PanelMer panelMer1 = new PanelMer(mer1);
-					PanelMer panelMer2 = new PanelMer(mer2, false);
-					Orchestrateur orchestrateur = new Orchestrateur(partie);
-					panelMer2.ajouterMouseListener(new MerMouseListener(panelMer2, joueur1));
-					PanelJeu panelApp = new PanelJeu(orchestrateur,panelMer1,panelMer2,frame);
-					frame.setContentPane(panelApp);
-					frame.repaint();
-					frame.revalidate();
-				}
-			});
-			JPanel buttons = new JPanel();
-			buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
-			buttons.setAlignmentX(Component.CENTER_ALIGNMENT);
-			buttons.setBackground(color);
-			buttons.add(Box.createVerticalStrut(10));
-			buttons.add(demarrer);
-			buttons.add(Box.createVerticalStrut(20));
-			buttons.add(aleatoire);
-			buttons.add(Box.createVerticalStrut(20));
-			buttons.add(nouvellePartie);
-			panelControl.add(buttons);
-	
-	}
-	// Méthode pour mettre à jour le nombre de Bateaux déja placés
-
+	/**
+     * Met à jour le nombre de bateaux déjà placés.
+     *
+     * @param i Le nouveau nombre de bateaux placés.
+     */
     public void setNbPlace(int i) {
         nbPlace = i;
     }
-	public int getNbPlace() {
-		return nbPlace;
-	}
 
-	// Méthode pour vérifier si les bateaux ont tous été placé
+    /**
+     * Retourne le nombre de bateaux déjà placés.
+     *
+     * @return Le nombre de bateaux placés.
+     */
+    public int getNbPlace() {
+        return nbPlace;
+    }
+
+	/**
+     * Vérifie si tous les bateaux ont été placés.
+     *
+     * @return true si tous les bateaux sont placés, false sinon.
+     */
 	private boolean verifierNbPlace() {
 		return nbPlace == nbBateaux;
 	}
 
-	// Méthode pour démarrer une partie
+	/**
+     * Démarre la partie si tous les bateaux ont été placés.
+     */
 	public void demarrerPartie() {
 		if (verifierNbPlace() && compteur == 0) {
 			compteur++;
-			System.out.println("On entre dans demarrer partie:" + verifierNbPlace() + "\n" + "Le gagnaaant est"
-					+ orchestrateur.getPartie().gagnant() + "\n");
-			System.out.println("Partie démarrée");
 			activerPlacementBateau(false);
 			panelPlaceBateau.setVisible(false);
 			JOptionPane.showMessageDialog(null, "Tirez sur la grille ennemie: ", "Partie commencée",
@@ -241,7 +311,6 @@ public class PanelJeu extends JPanel {
 			new Thread(new Runnable() {
 				@Override
 				public void run() {
-					aleatoire.setEnabled(false);
 					orchestrateur.jouer();
 					JOptionPane.showMessageDialog(null,
 							"La partie est terminée ! Gagnant : " + orchestrateur.getPartie().gagnant().getNom(),
@@ -254,8 +323,7 @@ public class PanelJeu extends JPanel {
 
 		else {
 			if ((!verifierNbPlace()) && compteur == 0) {
-				System.out.println("On entre dans demarrer partie:" + verifierNbPlace() + "\n" + "Le gagnaaant est"
-						+ orchestrateur.getPartie().gagnant() + "\n");
+				
 
 				JOptionPane.showMessageDialog(null, "Finissez de placer vos bateaux " , "Impossible de démarrer",
 						JOptionPane.ERROR_MESSAGE);
@@ -269,43 +337,77 @@ public class PanelJeu extends JPanel {
 			}
 		}
 	}
-
+	
+	/**
+     * Affiche un message demandant de recommencer la partie.
+     */
 	public void demanderRecommencer() {
 		JOptionPane.showMessageDialog(null, "Appuyer sur recommencer", "Partie déja terminée",
 				JOptionPane.ERROR_MESSAGE);
 	}
 
-	public void activerPlacementBateau(boolean active) {
-		for (Component comp : panelPlaceBateau.getComponents()) {
-			if (comp instanceof JPanel) {
-				JPanel panel = (JPanel) comp;
-				for (Component innerComp : panel.getComponents()) {
-					if (innerComp instanceof JSpinner || innerComp instanceof JButton
-							|| innerComp instanceof JComboBox) {
-						innerComp.setEnabled(active);
-					}
-				}
-			}
-		}
+	/**
+     * Active ou désactive la possibilité de placer les bateaux.
+     *
+     * @param active true pour activer, false pour désactiver.
+     */
+    public void activerPlacementBateau(boolean active) {
+        for (Component comp : panelPlaceBateau.getComponents()) {
+            if (comp instanceof JPanel) {
+                JPanel panel = (JPanel) comp;
+                for (Component innerComp : panel.getComponents()) {
+                    if (innerComp instanceof JSpinner || innerComp instanceof JButton
+                            || innerComp instanceof JComboBox) {
+                        innerComp.setEnabled(active);
+                    }
+                }
+            }
+        }
+    }
 
-	}
+    /**
+     * Retourne le panneau représentant la grille du joueur 1.
+     *
+     * @return Le panneau de la grille du joueur 1.
+     */
+    public PanelMer getPanelMer1() {
+        return panel1;
+    }
 
-	public PanelMer getPanelMer1() {
-		return panel1;
-	}
+    /**
+     * Retourne le panneau représentant la grille du joueur 2.
+     *
+     * @return Le panneau de la grille du joueur 2.
+     */
+    public PanelMer getPanelMer2() {
+        return panel2;
+    }
 
-	public PanelMer getPanelMer2() {
-		return panel2;
-	}
+    /**
+     * Retourne la fenêtre principale du jeu.
+     *
+     * @return La fenêtre principale.
+     */
+    public JFrame getFrame() {
+        return frame;
+    }
 
-	public JFrame getFrame() {
-		return frame;
-	}
-
+    /**
+     * Retourne le panneau pour le placement des bateaux.
+     *
+     * @return Le panneau de placement des bateaux.
+     */
     public JPanel getPanelPlaceBateau() {
         return panelPlaceBateau;
     }
 
+	/**
+     * Effectue une rotation d'une image.
+     *
+     * @param inputImage L'image à faire pivoter.
+     * @param angle      L'angle de rotation (en degrés).
+     * @return L'image pivotée.
+     */
 	private BufferedImage rotate(BufferedImage inputImage, int angle) {
 		double rotationAngle = Math.toRadians(angle);
 		int width = inputImage.getWidth();
