@@ -77,6 +77,35 @@
                 <attribute name="Main-Class" value="${main-class}"/>
                 <attribute name="Class-Path" value="${manifest.classpath}"/>
             </manifest>
-        </jar>  
+        </jar>
+    </target>
+
+    <target name="dist" depends="clean,compile,javadoc" description="Génération de la distribution complète (JAR + libs + javadoc)">
+        <mkdir dir="${jar.dir}/lib"/>
+        <mkdir dir="${jar.dir}/doc"/>
+
+        <copy todir="${jar.dir}/lib">
+            <fileset dir="${lib.dir}" includes="*.jar"/>
+        </copy>
+
+        <copy todir="${jar.dir}/doc">
+            <fileset dir="${doc.dir}"/>
+        </copy>
+
+        <manifestclasspath property="manifest.classpath" jarfile="${jar.file}">
+            <classpath refid="classpath"/>
+        </manifestclasspath>
+
+        <jar destfile="${jar.file}" basedir="${bin.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main-class}"/>
+                <attribute name="Class-Path" value="lib/flatlaf-3.0.jar"/>
+            </manifest>
+        </jar>
+
+        <echo message="Distribution générée dans ${jar.dir}/"/>
+        <echo message="  → ${jar.file}"/>
+        <echo message="  → ${jar.dir}/lib/"/>
+        <echo message="  → ${jar.dir}/doc/"/>
     </target>
 </project>
